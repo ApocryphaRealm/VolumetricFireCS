@@ -19,7 +19,7 @@
  ],
  "voxelCm": 0.825000012293458,
  "refFlameRadius": 50.0,
- "anchorDrop": 0.0,
+ "anchorDrop": 0.2,
  "flamePeak": 1.0791015625,
  "densityPeak": 0.0269775390625,
  "encoding": "R = sqrt(flame/flame_peak), G = (T-temp_lo)/(temp_hi-temp_lo), B = sqrt(density/density_peak)",
@@ -27,7 +27,7 @@
   "FlameGain": 1.6,
   "Emission": 1.43,
   "ShapePow": 2.0,
-  "Intensity": 1.0,
+  "Intensity": 2.0,
   "GradEnd": 0.85,
   "SharpFlames": 3.0,
   "SharpSmoke": 1.5,
@@ -46,8 +46,8 @@
    0.42,
    0.12
   ],
-  "Yellow": 0.3,
-  "CoreKnee": 0.3,
+  "Yellow": 0.6,
+  "CoreKnee": 0.0,
   "YellowLo": 0.2,
   "YellowHi": 0.45,
   "SmokeClear": 2.0,
@@ -131,9 +131,10 @@
     30,
     19
    ]
-  ]
+  ],
+  "RemapRamp": 0.55
  },
  "source": "our own EmberGen export torch_temp (prepared loop, 126 frames), voxel 0.2 cm",
  "small": true,
- "refFlameHeight": 30.0
+ "refFlameHeight": 21.0
 }
