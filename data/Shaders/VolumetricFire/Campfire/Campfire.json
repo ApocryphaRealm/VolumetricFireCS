@@ -3,59 +3,50 @@
  "frames": 138,
  "fps": 60.0,
  "resolution": [
-  64,
-  64,
-  128
+  80,
+  80,
+  144
  ],
  "sizeUnits": [
-  221.67,
-  221.67,
-  369.83
+  133.0,
+  133.0,
+  259.0
  ],
  "originUnits": [
   0.0,
   0.0,
   0.0
  ],
- "voxelCm": 4.127604373046875,
+ "voxelCm": 2.569444572916667,
  "refFlameRadius": 50.0,
  "anchorDrop": 0.8,
- "models": [
-  "clutter/woodfires/campfire01burning",
-  "clutter/woodfires/campfire01landburning",
-  "clutter/giant/giantcampfire01burning",
-  "effects/fxfirewithembers"
- ],
- "flameTextures": [
-  "fireatlas"
- ],
  "flamePeak": 2.1875,
  "densityPeak": 0.045684814453125,
  "encoding": "R = sqrt(flame/flame_peak), G = (T-temp_lo)/(temp_hi-temp_lo), B = sqrt(density/density_peak)",
  "look": {
   "FlameGain": 1.1,
   "Emission": 1.5,
-  "ShapePow": 2.2,
+  "ShapePow": 1.6,
   "Intensity": 1.0,
-  "SharpFlames": 2.0,
+  "SharpFlames": 3.0,
   "SharpSmoke": 1.5,
-  "SharpMip": 1,
+  "SharpMip": 1.4,
   "SmokeAbsorb": 0.35,
   "SmokeAlbedo": 0.25,
   "SmokeAmbient": 0.3,
   "FlameAbsorb": 0.0,
   "ScatterGain": 6.0,
-  "ScatterMip": 2.7,
+  "ScatterMip": 3.3,
   "ShadowDensity": 1.0,
   "ShadowSteps": 3,
-  "ShadowVox": 5,
+  "ShadowVox": 8,
   "ScatterColour": [
    1.0,
    0.42,
    0.12
   ],
-  "Yellow": 0.6,
-  "CoreKnee": 3.0,
+  "Yellow": 0.3,
+  "CoreKnee": 0.3,
   "YellowLo": 0.2,
   "YellowHi": 0.45,
   "SmokeClear": 2.0,
@@ -139,7 +130,8 @@
     30,
     19
    ]
-  ]
+  ],
+  "GradEnd": 0.85
  },
  "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm"
 }

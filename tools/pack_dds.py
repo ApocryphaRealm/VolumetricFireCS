@@ -63,22 +63,19 @@ kindjson = {
     "sizeUnits": size_units,                                   # box size in game units (x, y, z) at scale 1 (1 unit = 1/0.7 cm)
     "originUnits": [0.0, 0.0, 0.0],                            # the box's bottom-centre offset from the fire's anchor (units, scale 1)
     "voxelCm": meta["size_cm"][2] / NZ,                        # the baked voxel's height in cm (the look's values are per cm)
-    # anchor and scale come from the mesh's flame cards (effect-shader geometry using one of flameTextures): anchor = their
-    # bound's centre - anchorDrop x its radius, scale = radius / refFlameRadius. Model patterns: lower case, any slash
+    # anchor and scale come from the fire's own flame cards (found by Detection.ini's texture patterns / the scroller rule):
+    # anchor = their bound's centre - anchorDrop x its half width, scale = half width / refFlameRadius
     "refFlameRadius": 50.0,
     "anchorDrop": 0.8,
-    "models": ["clutter/woodfires/campfire01burning", "clutter/woodfires/campfire01landburning", "clutter/giant/giantcampfire01burning",
-               "effects/fxfirewithembers"],
-    "flameTextures": ["fireatlas"],
     "flamePeak": meta["flame_peak"], "densityPeak": meta["density_peak"],
     "encoding": meta["encoding"],
     "look": {
-        "FlameGain": 1.1, "Emission": 1.5, "ShapePow": 2.2, "Intensity": 1.0,
-        "SharpFlames": 2.0, "SharpSmoke": 1.5, "SharpMip": 1,
+        "FlameGain": 1.1, "Emission": 1.5, "ShapePow": 1.6, "Intensity": 1.0, "GradEnd": 0.85,
+        "SharpFlames": 3.0, "SharpSmoke": 1.5, "SharpMip": 1.4,
         "SmokeAbsorb": 0.35, "SmokeAlbedo": 0.25, "SmokeAmbient": 0.3, "FlameAbsorb": 0.0,
-        "ScatterGain": 6.0, "ScatterMip": 2.7, "ShadowDensity": 1.0, "ShadowSteps": 3, "ShadowVox": 5,
+        "ScatterGain": 6.0, "ScatterMip": 3.3, "ShadowDensity": 1.0, "ShadowSteps": 3, "ShadowVox": 8,
         "ScatterColour": [1.0, 0.42, 0.12],
-        "Yellow": 0.6, "CoreKnee": 3.0, "YellowLo": 0.2, "YellowHi": 0.45, "SmokeClear": 2.0,
+        "Yellow": 0.3, "CoreKnee": 0.3, "YellowLo": 0.2, "YellowHi": 0.45, "SmokeClear": 2.0,
         "StepVox": 1.25, "Gradient": gradient,
     },
     "source": "our own EmberGen export campfire_logs_temp (prepared loop, %d frames), voxel %.3f cm" % (F, meta["voxel_cm"]),

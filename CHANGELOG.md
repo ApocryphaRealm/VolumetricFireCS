@@ -10,7 +10,18 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 
 ## 1.0.0 - 2026-12-01 - untested
 
+### Fixed
+- Switching the feature off with Community Shaders' own on/off left the mesh flames hidden.
+
 ### Added
+- Fires are found from their own flame cards, not from a list of meshes: effect-shader geometry with a known flame
+  texture (Detection.ini: fireatlas / gradflame, covering vanilla and Embers XD) or a palette-mapped scrolling card named
+  as a flame. Size, footprint, emissive gain, scroll speed and tint are read off the cards; long hearths and fire pits
+  are drawn as several volumes along their length, each at its own point of the loop. Every detected fire is logged once;
+  torches and candles are detected and logged but keep their cards for now.
+- Settings: Highlight Limit (keeps flame cores yellow instead of white); Core Knee and Flame Sharpen overrides (debug).
+- The campfire volume re-baked with the flames given the voxels: box cropped to 190 x 190 x 370 cm, 80x80x144 per frame
+  (139 MB), sharper flame tongues, less yellow/white saturation.
 - The Volumetric Fire feature for Community Shaders 2.0.1 (fork branch `volumetric-fire`): nearby campfires drawn as
   ray-marched, animated volumes of flame and smoke after the deferred composite, against the scene depth, blended into the
   HDR image before upscaling. Settings: enable, max distance, quality, max fires, intensity, size, hide mesh flames.

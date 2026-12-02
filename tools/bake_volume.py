@@ -46,6 +46,33 @@ for p in files:
             vox = sum((x[k] - o[k]) ** 2 for k in range(3)) ** 0.5
 dims = [hi[k] - lo[k] + 1 for k in range(3)]
 print("BOX", lo, hi, "dims", dims, "voxel_cm", vox, "peaks", peak, flush=True)
+# CROP_XY (fraction of the width kept, centred) and CROP_Z (fraction of the height kept, from the bottom): the flames get
+# the voxels and the high smoke is cut; the cut sides fade to 0 over FADE of the kept size so no hard wall shows
+CROP_XY = float(os.environ.get("CROP_XY", "1"))
+CROP_Z = float(os.environ.get("CROP_Z", "1"))
+FADE = float(os.environ.get("FADE", "0.08"))
+if CROP_XY < 1 or CROP_Z < 1:
+    for k in range(2):
+        keep = int(round(dims[k] * CROP_XY)); c = (lo[k] + hi[k]) // 2
+        lo[k] = c - keep // 2; hi[k] = lo[k] + keep - 1
+    hi[2] = lo[2] + int(round(dims[2] * CROP_Z)) - 1
+    dims = [hi[k] - lo[k] + 1 for k in range(3)]
+    print("CROP", lo, hi, "dims", dims, flush=True)
+
+
+def edge_fade(n, fade_lo, fade_hi):
+    f = np.ones(n, np.float32); m = max(1, int(round(n * FADE)))
+    r = (np.arange(m, dtype=np.float32) + 0.5) / m
+    if fade_lo: f[:m] = np.minimum(f[:m], r)
+    if fade_hi: f[n - m:] = np.minimum(f[n - m:], r[::-1])
+    return f
+
+
+FADEMASK = None
+if CROP_XY < 1 or CROP_Z < 1:
+    fx = edge_fade(dims[0], CROP_XY < 1, CROP_XY < 1); fy = edge_fade(dims[1], CROP_XY < 1, CROP_XY < 1)
+    fz = edge_fade(dims[2], False, CROP_Z < 1)
+    FADEMASK = fx[:, None, None] * fy[None, :, None] * fz[None, None, :]
 
 
 def resample_matrix(n_in, n_out):
@@ -66,9 +93,11 @@ def resample_matrix(n_in, n_out):
 MX, MY, MZ = resample_matrix(dims[0], NX), resample_matrix(dims[1], NY), resample_matrix(dims[2], NZ)
 
 
-def dense(g):
+def dense(g, fade=True):
     arr = np.zeros(dims, np.float32)
     g.copyToArray(arr, ijk=tuple(lo))
+    if fade and FADEMASK is not None:
+        arr *= FADEMASK
     return arr
 
 
@@ -87,7 +116,7 @@ for i, p in enumerate(files):
     fl = shrink(dense(gd["flame"])) if "flame" in gd else np.zeros((NX, NY, NZ), np.float32)
     de = shrink(dense(gd["density"])) if "density" in gd else np.zeros((NX, NY, NZ), np.float32)
     if "temperature" in gd:
-        te = dense(gd["temperature"])
+        te = dense(gd["temperature"], fade=False)
         te = np.clip((te - TEMP_LO) / (TEMP_HI - TEMP_LO), 0.0, 1.0)  # the gradient's remap, before the average (as the shader would)
         te = shrink(te)
     else:
