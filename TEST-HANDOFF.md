@@ -1,8 +1,10 @@
 # Volumetric Fire 1.0.0 (look pass 2) - in-game test, Njordlinger Test
 
 Builds (both already in D:\modlists\Njordlinger\mods, unticked):
-- `Community Shaders 2.0.1 volumetric-fire (own build)` - CS 2.0.1 + Volumetric Fire (toggle-off fix, Highlight Limit,
-  overlap merge for fire pits, Max Fires 16, default Intensity 0.15)
+- `Community Shaders 2.0.1 volumetric-fire (own build)` - CS 2.0.1 + Volumetric Fire (fork commit f91cf126d): fires are
+  now DETECTED FROM THEIR FLAME CARDS (no mesh list - the owner, 22:12), long hearths/pits tiled into several volumes,
+  toggle-off fix, Highlight Limit, overlap merge, Max Fires 16, default Intensity 0.15. Every detected fire is logged once:
+  `[VolumetricFire] fire <ref> base <base> '<name>' model '<path>': N card(s) [...]; bounds ...; tiles N; gain; speed; drawn|too small`
 - `Volumetric Fire - Community Shaders` - campfire volume re-baked: flames get the voxels (box cropped to 190 x 190 x 370
   cm, 80x80x144 per frame, 139 MB), sharper flame tongues, less yellow/white saturation
 
@@ -43,8 +45,17 @@ z = -100 (Embers XD + JK's Dragonsreach fires along it: FXfireWithEmbersLight04 
    `communityshaders.feature {action:toggle, shortName:VolumetricFire, enabled:false}`). EXPECTED: the Embers flame
    cards come back at once (last build: they stayed hidden). Toggle on again: volumes back, cards hidden.
 
-## C. Simulated Flames 20ba before-shots (same launch, after B)
-8. Volumetric Fire Enabled false; the 20ba B shots need the Simulated Flames mod UNTICKED, which needs a relaunch - if
+## C. Detection survey (owner 22:12: hearth, brazier, torch - report what it detects even if torches are not drawn)
+9. `coc WhiterunBanneredMare`: the central hearth (its mesh comes from `test CS Particle Patch 1.5.2` with vanilla
+   FXFireAtlas04 textures - the texture rule must still catch it). BEFORE | AFTER from the floor at eye level.
+10. Brazier: outdoors (Riverwood spot), `player.placeatme 8278D 1` (WRBrazier01) and `player.placeatme 93A89 1`
+   (WHfirebrazier01). BEFORE | AFTER. A brazier without flame cards in its mesh is not a fire - say so from the log.
+11. Torch: `player.placeatme 1D4EC 1` (a dropped lit torch) and look at any wall torch sconce in Dragonsreach. EXPECTED:
+   logged as "too small - keeps its cards", drawn as the normal torch.
+12. Paste every `[VolumetricFire] fire ...` log line (it is one line per detected reference).
+
+## D. Simulated Flames 20ba before-shots (same launch, after B)
+13. Volumetric Fire Enabled false; the 20ba B shots need the Simulated Flames mod UNTICKED, which needs a relaunch - if
    the batch has a second launch: untick `Simulated Flames for Embers XD`, repeat the step-6 camera on 35F49 / 33DA9
    (B2/B3) with Volumetric Fire Enabled false.
 
