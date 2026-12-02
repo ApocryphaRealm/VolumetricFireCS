@@ -26,7 +26,7 @@
  "look": {
   "FlameGain": 1.1,
   "Emission": 1.5,
-  "ShapePow": 1.6,
+  "ShapePow": 2.0,
   "Intensity": 1.0,
   "SharpFlames": 3.0,
   "SharpSmoke": 1.5,
