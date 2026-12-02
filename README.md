@@ -17,3 +17,7 @@ Rebuild the campfire:
   python -I tools/pack_dds.py work campfire data "<texconv.exe>" 60
 
 Only our own EmberGen exports are read; no preset .ember file is used or shipped (JangaFX EULA).
+
+## Licence
+GPL-3.0 (LICENSE), the same as Community Shaders. The baked volumes are rendered from our own EmberGen simulation exports;
+no EmberGen preset, binary or shader is included or derived from.
