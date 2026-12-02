@@ -73,7 +73,7 @@ kindjson = {
         "FlameGain": 1.1, "Emission": 1.5, "ShapePow": 1.6, "Intensity": 1.0, "GradEnd": 0.85,
         "SharpFlames": 3.0, "SharpSmoke": 1.5, "SharpMip": 1.4,
         "SmokeAbsorb": 0.35, "SmokeAlbedo": 0.25, "SmokeAmbient": 0.3, "FlameAbsorb": 0.0,
-        "ScatterGain": 6.0, "ScatterMip": 3.3, "ShadowDensity": 1.0, "ShadowSteps": 3, "ShadowVox": 8,
+        "ScatterGain": 3.0, "ScatterMip": 3.3, "ShadowDensity": 1.0, "ShadowSteps": 3, "ShadowVox": 8,
         "ScatterColour": [1.0, 0.42, 0.12],
         "Yellow": 0.3, "CoreKnee": 0.3, "YellowLo": 0.2, "YellowHi": 0.45, "SmokeClear": 2.0,
         "StepVox": 1.25, "Gradient": gradient,

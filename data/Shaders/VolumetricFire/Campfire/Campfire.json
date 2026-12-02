@@ -35,7 +35,7 @@
   "SmokeAlbedo": 0.25,
   "SmokeAmbient": 0.3,
   "FlameAbsorb": 0.0,
-  "ScatterGain": 6.0,
+  "ScatterGain": 3.0,
   "ScatterMip": 3.3,
   "ShadowDensity": 1.0,
   "ShadowSteps": 3,
