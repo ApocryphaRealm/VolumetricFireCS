@@ -8,8 +8,8 @@
   64
  ],
  "sizeUnits": [
-  13.44,
-  13.44,
+  17.5,
+  17.5,
   36.96
  ],
  "originUnits": [
@@ -27,7 +27,7 @@
   "FlameGain": 1.6,
   "Emission": 1.43,
   "ShapePow": 2.0,
-  "Intensity": 2.0,
+  "Intensity": 3.0,
   "GradEnd": 0.85,
   "SharpFlames": 3.0,
   "SharpSmoke": 1.5,
