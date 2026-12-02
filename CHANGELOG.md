@@ -11,9 +11,14 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 ## 1.0.0 - 2026-12-01 - untested
 
 ### Fixed
+- A possible crash on cell change: the fire list held references to fires' 3D, keeping an unloaded cell's scene
+  graph alive so its destruction ran inside the fire pass; it now only observes the 3D while it is loaded.
+- Fires seen while their cell is still attaching (no bounds yet) are no longer sized at zero; they are checked again.
 - Switching the feature off with Community Shaders' own on/off left the mesh flames hidden.
 
 ### Added
+- Torch kind (placed torches and sconces, own budget), Hearth kind (fireplaces and fire pits, a line of fire laid
+  along the hearth), per-kind video memory in the log.
 - Fires are found from their own flame cards, not from a list of meshes: effect-shader geometry with a known flame
   texture (Detection.ini: fireatlas / gradflame, covering vanilla and Embers XD) or a palette-mapped scrolling card named
   as a flame. Size, footprint, emissive gain, scroll speed and tint are read off the cards; long hearths and fire pits
