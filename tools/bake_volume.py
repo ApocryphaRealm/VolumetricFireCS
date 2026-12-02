@@ -49,11 +49,12 @@ print("BOX", lo, hi, "dims", dims, "voxel_cm", vox, "peaks", peak, flush=True)
 # CROP_XY (fraction of the width kept, centred) and CROP_Z (fraction of the height kept, from the bottom): the flames get
 # the voxels and the high smoke is cut; the cut sides fade to 0 over FADE of the kept size so no hard wall shows
 CROP_XY = float(os.environ.get("CROP_XY", "1"))
+CROP_AX = [float(os.environ.get("CROP_X", CROP_XY)), float(os.environ.get("CROP_Y", CROP_XY))]   # per axis (a line of fire: a short piece of its length)
 CROP_Z = float(os.environ.get("CROP_Z", "1"))
 FADE = float(os.environ.get("FADE", "0.08"))
-if CROP_XY < 1 or CROP_Z < 1:
+if min(CROP_AX) < 1 or CROP_Z < 1:
     for k in range(2):
-        keep = int(round(dims[k] * CROP_XY)); c = (lo[k] + hi[k]) // 2
+        keep = int(round(dims[k] * CROP_AX[k])); c = (lo[k] + hi[k]) // 2
         lo[k] = c - keep // 2; hi[k] = lo[k] + keep - 1
     hi[2] = lo[2] + int(round(dims[2] * CROP_Z)) - 1
     dims = [hi[k] - lo[k] + 1 for k in range(3)]
@@ -69,8 +70,8 @@ def edge_fade(n, fade_lo, fade_hi):
 
 
 FADEMASK = None
-if CROP_XY < 1 or CROP_Z < 1:
-    fx = edge_fade(dims[0], CROP_XY < 1, CROP_XY < 1); fy = edge_fade(dims[1], CROP_XY < 1, CROP_XY < 1)
+if min(CROP_AX) < 1 or CROP_Z < 1:
+    fx = edge_fade(dims[0], CROP_AX[0] < 1, CROP_AX[0] < 1); fy = edge_fade(dims[1], CROP_AX[1] < 1, CROP_AX[1] < 1)
     fz = edge_fade(dims[2], False, CROP_Z < 1)
     FADEMASK = fx[:, None, None] * fy[None, :, None] * fz[None, None, :]
 

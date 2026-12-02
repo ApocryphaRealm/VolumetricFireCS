@@ -10,9 +10,11 @@ from PIL import Image
 work, kind, kjson, fi, out = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
 kv = dict(a.split("=", 1) for a in sys.argv[6:])
 K = json.load(open(kjson))
-L = dict(K["look"]); L.update({k: float(v) for k, v in kv.items() if k != "Gradient"})
+L = dict(K["look"]); L.update({k: float(v) for k, v in kv.items() if k not in ("Gradient", "Axis")})
 exposure = float(kv.get("Exposure", 1.0))
 raw = np.load(os.path.join(work, kind + "_raw.npy"), mmap_mode="r")[fi].astype(np.float32) / 255.0   # (Z, Y, X, 4)
+if kv.get("Axis", "y") == "x":                 # look along +X instead (a line of fire from its side)
+    raw = np.ascontiguousarray(raw.transpose(0, 2, 1, 3))
 NZ, NY, NX = raw.shape[:3]
 
 
