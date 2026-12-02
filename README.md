@@ -13,7 +13,7 @@ tools that make it:
 - `tools/mo2_swap_cs.py`: ticks a CS build folder in Njordlinger Test and unticks the CS add-ons it bundles.
 
 Rebuild the campfire:
-  blender -b --factory-startup --python tools/bake_volume.py -- C:/JangaFX/exports/_prepped/campfire work campfire
+  CROP_XY=0.6 CROP_Z=0.7 blender -b --factory-startup --python tools/bake_volume.py -- C:/JangaFX/exports/_prepped/campfire work campfire 80 80 144
   python -I tools/pack_dds.py work campfire data "<texconv.exe>" 60
 
 Only our own EmberGen exports are read; no preset .ember file is used or shipped (JangaFX EULA).
