@@ -10,6 +10,10 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 
 ## 1.0.0 - 2026-12-01 - untested
 
+### Changed (2026-12-03, CS fork a82efe5da)
+- Fires are anchored to the wood or coal they burn on: fires on the same fuel are one volume, sized to the fuel's
+  footprint and the original flame's height (Detection.ini [Fuel]: MergeGap, MergeTop, HeightCap). Debug boxes off.
+
 ### Fixed
 - A possible crash on cell change: the fire list held references to fires' 3D, keeping an unloaded cell's scene
   graph alive so its destruction ran inside the fire pass; it now only observes the 3D while it is loaded.
