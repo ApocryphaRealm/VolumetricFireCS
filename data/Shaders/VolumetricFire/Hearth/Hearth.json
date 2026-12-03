@@ -135,5 +135,7 @@
  },
  "source": "our own EmberGen export line_of_fire_temp (prepared loop, 138 frames), a 2 m piece of its length, voxel 2.5 cm",
  "line": true,
- "refWidth": 50.0
+ "refWidth": 50.0,
+ "flameBase": 0.0,
+ "flameTop": 0.5
 }

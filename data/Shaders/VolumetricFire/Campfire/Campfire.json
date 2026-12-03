@@ -133,5 +133,7 @@
   ],
   "GradEnd": 0.85
  },
- "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm"
+ "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm",
+ "flameBase": 0.16,
+ "flameTop": 0.44
 }
