@@ -35,7 +35,7 @@
   "SmokeAbsorb": 0.35,
   "SmokeAlbedo": 0.25,
   "SmokeAmbient": 0.3,
-  "FlameAbsorb": 0.0,
+  "FlameAbsorb": 0.1116,
   "ScatterGain": 3.0,
   "ScatterMip": 3.3,
   "ShadowDensity": 1.0,
@@ -132,7 +132,10 @@
     19
    ]
   ],
-  "RemapRamp": 0.55
+  "RemapRamp": 0.55,
+  "CoolAbsorb": 0.279,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35
  },
  "source": "our own EmberGen export torch_temp (prepared loop, 126 frames), voxel 0.2 cm",
  "small": true,

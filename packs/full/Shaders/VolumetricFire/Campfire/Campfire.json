@@ -25,7 +25,7 @@
  "encoding": "BC1: r = (T-temp_lo)/(temp_hi-temp_lo), g = sqrt(flame/flame_peak), b = sqrt(density/density_peak)",
  "look": {
   "FlameGain": 1.1,
-  "Emission": 1.5,
+  "Emission": 2.7,
   "ShapePow": 2.0,
   "Intensity": 1.0,
   "SharpFlames": 3.0,
@@ -34,7 +34,7 @@
   "SmokeAbsorb": 0.35,
   "SmokeAlbedo": 0.25,
   "SmokeAmbient": 0.3,
-  "FlameAbsorb": 0.0,
+  "FlameAbsorb": 0.0645,
   "ScatterGain": 3.0,
   "ScatterMip": 3.3,
   "ShadowDensity": 1.0,
@@ -131,7 +131,10 @@
     19
    ]
   ],
-  "GradEnd": 0.85
+  "GradEnd": 0.85,
+  "CoolAbsorb": 0.387,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35
  },
  "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm",
  "flameBase": 0.16,

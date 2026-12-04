@@ -10,9 +10,11 @@ from PIL import Image
 work, kind, kjson, fi, out = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
 kv = dict(a.split("=", 1) for a in sys.argv[6:])
 K = json.load(open(kjson))
-L = dict(K["look"]); L.update({k: float(v) for k, v in kv.items() if k not in ("Gradient", "Axis")})
+L = dict(K["look"]); L.update({k: float(v) for k, v in kv.items() if k not in ("Gradient", "Axis", "Format", "Bg")})
 exposure = float(kv.get("Exposure", 1.0))
 raw = np.load(os.path.join(work, kind + "_raw.npy"), mmap_mode="r")[fi].astype(np.float32) / 255.0   # (Z, Y, X, 4)
+if kv.get("Format", "1") == "2":               # data format 2 (r temperature, g flames): back to the bake's order
+    raw = raw[..., [1, 0, 2, 3]]
 if kv.get("Axis", "y") == "x":                 # look along +X instead (a line of fire from its side)
     raw = np.ascontiguousarray(raw.transpose(0, 2, 1, 3))
 NZ, NY, NX = raw.shape[:3]
@@ -59,7 +61,10 @@ ef = ef / (1.0 + L["CoreKnee"] * ef.max(-1, keepdims=True))
 d = sharpen(s0[..., 2] ** 2 * dpk, s1[..., 2] ** 2 * dpk, L["SharpSmoke"]) / (1.0 + L["SmokeClear"] * fl)
 vox_cm = K["voxelCm"]
 dt = vox_cm                                         # one voxel per step along Y (cm)
-sigma = d * L["SmokeAbsorb"] + fl * L["FlameAbsorb"]
+# dark shading (as the shader): the cool flame (u under CoolLo..CoolHi) absorbs the light behind it
+cool_abs = 1.0 - np.clip((u - L.get("CoolLo", 0.05)) / max(1e-3, L.get("CoolHi", 0.35) - L.get("CoolLo", 0.05)), 0, 1)
+cool_abs = cool_abs * cool_abs * (3 - 2 * cool_abs)
+sigma = d * L["SmokeAbsorb"] + fl * L["FlameAbsorb"] + fl * L.get("CoolAbsorb", 0.0) * cool_abs
 tr = np.exp(-sigma * dt)
 flb = mip(raw, L["ScatterMip"])[..., 0] ** 2 * fpk * L["FlameGain"]
 ls = L["SmokeAlbedo"] * (L["SmokeAmbient"] + np.array(L["ScatterColour"]) * (flb * L["ScatterGain"])[..., None])  # no shadow taps
@@ -75,6 +80,10 @@ if peak > 0:                                        # the shader's hue-keeping s
 m = Lr.max(-1)
 print("radiance max-channel percentiles 50/90/99/max:", [round(float(np.percentile(m[m > 1e-4], q)), 3) for q in (50, 90, 99)] if (m > 1e-4).any() else None, round(float(m.max()), 3))
 bg = np.array([0.02, 0.025, 0.04], np.float32)      # a night background behind
+if kv.get("Bg") == "day":                           # a bright daylight wall with a checker: what shows through the flame
+    zz, xx = np.mgrid[0:NZ, 0:NX]
+    chk = ((zz // 8 + xx // 8) % 2).astype(np.float32)
+    bg = (np.array([0.55, 0.6, 0.68], np.float32) * (0.55 + 0.45 * chk)[..., None])
 img = Lr * exposure + bg * T[..., None]
 img = img / (1.0 + img)                             # a plain Reinhard tone curve per channel
 img = np.where(img <= 0.0031308, img * 12.92, 1.055 * np.power(np.clip(img, 0, 1), 1 / 2.4) - 0.055)

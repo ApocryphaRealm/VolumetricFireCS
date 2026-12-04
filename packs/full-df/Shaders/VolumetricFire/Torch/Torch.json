@@ -1,0 +1,145 @@
+{
+ "kind": "Torch",
+ "frames": 63,
+ "fps": 30.0,
+ "resolution": [
+  32,
+  32,
+  64
+ ],
+ "sizeUnits": [
+  17.5,
+  17.5,
+  36.96
+ ],
+ "originUnits": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "voxelCm": 0.825000012293458,
+ "refFlameRadius": 50.0,
+ "anchorDrop": 0.2,
+ "flamePeak": 1.0791015625,
+ "densityPeak": 0.0269775390625,
+ "encoding": "BC1: r = (T-temp_lo)/(temp_hi-temp_lo), g = sqrt(flame/flame_peak), b = sqrt(density/density_peak)",
+ "look": {
+  "FlameGain": 1.6,
+  "Emission": 1.43,
+  "ShapePow": 2.0,
+  "Intensity": 3.0,
+  "GradEnd": 0.85,
+  "SharpFlames": 3.0,
+  "SharpSmoke": 1.5,
+  "SharpMip": 1.4,
+  "SmokeAbsorb": 0.35,
+  "SmokeAlbedo": 0.25,
+  "SmokeAmbient": 0.3,
+  "FlameAbsorb": 0.1116,
+  "ScatterGain": 3.0,
+  "ScatterMip": 3.3,
+  "ShadowDensity": 1.0,
+  "ShadowSteps": 3,
+  "ShadowVox": 8,
+  "ScatterColour": [
+   1.0,
+   0.42,
+   0.12
+  ],
+  "Yellow": 0.6,
+  "CoreKnee": 0.0,
+  "YellowLo": 0.2,
+  "YellowHi": 0.45,
+  "SmokeClear": 2.0,
+  "StepVox": 1.25,
+  "Gradient": [
+   [
+    0.0,
+    71,
+    25,
+    0
+   ],
+   [
+    0.042,
+    247,
+    86,
+    0
+   ],
+   [
+    0.11,
+    232,
+    90,
+    25
+   ],
+   [
+    0.184,
+    203,
+    92,
+    35
+   ],
+   [
+    0.28,
+    219,
+    101,
+    34
+   ],
+   [
+    0.393,
+    237,
+    110,
+    31
+   ],
+   [
+    0.506,
+    254,
+    118,
+    28
+   ],
+   [
+    0.605,
+    222,
+    143,
+    60
+   ],
+   [
+    0.701,
+    254,
+    186,
+    92
+   ],
+   [
+    0.788,
+    232,
+    164,
+    88
+   ],
+   [
+    0.901,
+    198,
+    126,
+    81
+   ],
+   [
+    0.958,
+    138,
+    88,
+    56
+   ],
+   [
+    1.0,
+    49,
+    30,
+    19
+   ]
+  ],
+  "RemapRamp": 0.55,
+  "CoolAbsorb": 0.279,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35
+ },
+ "source": "our own EmberGen export torch_temp (prepared loop, 126 frames), voxel 0.2 cm",
+ "small": true,
+ "refFlameHeight": 50.0,
+ "format": 2,
+ "frameStep": 2
+}

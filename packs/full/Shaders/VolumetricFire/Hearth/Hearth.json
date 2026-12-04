@@ -35,7 +35,7 @@
   "SmokeAbsorb": 0.35,
   "SmokeAlbedo": 0.25,
   "SmokeAmbient": 0.3,
-  "FlameAbsorb": 0.0,
+  "FlameAbsorb": 0.0372,
   "ScatterGain": 3.0,
   "ScatterMip": 3.3,
   "ShadowDensity": 1.0,
@@ -131,7 +131,10 @@
     30,
     19
    ]
-  ]
+  ],
+  "CoolAbsorb": 0.093,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35
  },
  "source": "our own EmberGen export line_of_fire_temp (prepared loop, 138 frames), a 2 m piece of its length, voxel 2.5 cm",
  "line": true,
