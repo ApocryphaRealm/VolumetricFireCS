@@ -21,10 +21,11 @@ How a row is made (the same rules the feature's detection uses, Detection.ini de
                cards much larger than the rest (a coal base) are left out
   bed          the mesh's own burning wood / coals / ash shapes (not the stones): the fire covers 70 % of them (at least
                the cards' footprint)
-  volumes      copies of the kind TILED across the bed, never one stretched: each copy's flames as tall as the original
-               flames (75 % of a card's height, a particle's rise), capped at the bed's narrower side; the kind at its own
-               proportions, copies about 1.5 flame widths apart - a long bed (a hearth) one row along its length, a wide
-               one a grid (checkerboard from 3 x 3), the middle copies tallest; each its own turn and point of the loop
+  volumes      copies of the kind TILED across the bed, never one stretched: the middle copy's flames as tall as the
+               original flames (75 % of a card's height, a particle's rise), capped at the bed's narrower side and at
+               130 units; the outer copies lower (55 % at the edge of a grid, 75 % at the ends of a row); the kind at its
+               own proportions, copies about 1.5 flame widths apart - a long bed (a hearth) one row along its length, a
+               wide one a grid (checkerboard from 3 x 3); each its own turn and point of the loop
   fallback     a path with variants also gets an unpinned row (the vanilla one where there is one): a variant no source
                here has (a patched mesh) still uses the path's placement rather than being measured
   torches      torch-sized fires are left out: the feature measures them from their card, once, as before
@@ -52,6 +53,8 @@ BED_FILL = 0.7       # the flames cover this share of the bed
 SPACING = 1.5        # copies this many flame widths apart
 MAX_GRID = 9         # copies on a wide bed (a line keeps MAX_TILES)
 HEIGHT_CAP = 1.0     # a copy's flames no taller than this x the bed's narrower side
+MAX_HEIGHT = 130.0   # ... and never taller than this (game units, in the mesh's space): a giant's campfire stays below the trees
+EDGE_HEIGHT = 0.55   # the outermost copies' height against the middle one (a fire peaks in its middle)
 
 
 def lower(s):
@@ -163,6 +166,7 @@ def make_row(model, cards, kind, bed=()):
     band = (kind["flameTop"] - kind["flameBase"]) * kind["sizeUnits"][2]
     flame_w = 2.0 * kind["refFlameRadius"]
     h = min(height, HEIGHT_CAP * min(fx, fy)) if bed else height
+    h = min(h, MAX_HEIGHT)
     s = h / band
     w = flame_w * s                     # a copy's flame width
     nx = max(1, round(fx / (SPACING * w)))
@@ -182,16 +186,23 @@ def make_row(model, cards, kind, bed=()):
         if nx >= 3 and ny >= 3:
             cells = [(i, j) for i, j in cells if (i + j) % 2 == 0]
     vols = []
-    rmax = math.hypot(0.5 * fx, 0.5 * fy) or 1.0
+    pos = []
     for t, (i, j) in enumerate(cells):
         hh = h32(model, t)
         px = cx + ((i + 0.5) / nx - 0.5) * fx
         py = cy + ((j + 0.5) / ny - 0.5) * fy
-        if len(cells) > 1:              # a little off the grid, the middle copies taller
+        if len(cells) > 1:              # a little off the grid
             px += ((hh % 101) / 100.0 - 0.5) * 0.2 * fx / nx
             py += (((hh >> 7) % 101) / 100.0 - 0.5) * 0.2 * fy / ny
+        pos.append((px, py))
+    rmax = max(math.hypot(px - cx, py - cy) for px, py in pos) or 1.0
+    for t, (i, j) in enumerate(cells):
+        hh = h32(model, t)
+        px, py = pos[t]
         r = math.hypot(px - cx, py - cy) / rmax
-        st = s * (1.0 - 0.25 * r) * (0.92 + 0.08 * ((hh >> 3) % 1000) / 1000.0) if len(cells) > 1 else s
+        # a row (a hearth) peaks in its middle too, but more gently
+        edge = EDGE_HEIGHT if not line else 0.75
+        st = s * (1.0 - (1.0 - edge) * r * r) * (0.96 + 0.04 * ((hh >> 3) % 1000) / 1000.0) if len(cells) > 1 else s
         v = {"offset": [round(px, 1), round(py, 1), round(lo[2], 1)],
              "size": [round(st * flame_w, 1), round(st * flame_w, 1), round(st * band, 1)],
              "yaw": round(((hh >> 8) % 360) if len(cells) > 1 else 0.0, 1)}
