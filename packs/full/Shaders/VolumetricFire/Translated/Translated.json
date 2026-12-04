@@ -1,0 +1,11 @@
+{
+ "comment": "Volumetric Fire - the translated kind: no frames. Each fire's own flame card (FireMeshes.json 'look': its texture, palette, texture window, scroll and vertex colour ramps) is drawn as the volume - extruded toward the camera inside a round envelope narrowing with height (Taper), scrolled at the card's own speed, coloured through its own palette. Emission scales the light, Absorb and CoolAbsorb make it solid (the dim parts of the flame texture absorb more: the dark cool edge), SecondLayer weighs the haze / glow card under the flames.",
+ "translated": true,
+ "look": {
+  "Emission": 2.2,
+  "Absorb": 1.6,
+  "CoolAbsorb": 2.0,
+  "Taper": 0.65,
+  "SecondLayer": 0.3
+ }
+}

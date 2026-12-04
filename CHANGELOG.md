@@ -10,6 +10,11 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 
 ## 1.0.0 - 2026-12-01 - untested
 
+### Changed (2026-12-04, round 7, CS PR branch volumetric-fire-pr-dev)
+- Translated mode (the default): each fire's OWN flame drawn as the volume. tools/translate_look.py reads every fire mesh's flame card (texture, palette, the texture window one card shows, the V scroll's period, the vertex alpha / red ramps that index the palette, width / height, emissive multiple, base colour) and its haze / glow card under it; FireMeshes.json rows gain "look" (and "second"). Placement unchanged.
+- Translated/Translated.json in both packs: the translated kind (no frames; Emission, Absorb, CoolAbsorb, Taper, SecondLayer).
+- The EmberGen Default Fire (Campfire kind) moved to the optional packs/full-embergen and packs/performance-embergen, off by default; torches keep their Torch kind.
+
 ### Changed (2026-12-04, round 2, CS PR branch volumetric-fire-pr-dev)
 - FireMeshes.json: each fire is copies of the Default Fire tiled across the mesh's own burning wood / coals (70 % of the bed, at least the flame cards), never one stretched flame; each copy as tall as the original flames, capped at the bed's narrower side, the middle ones tallest; a long bed one row, a wide one a grid (checkerboard from 3 x 3). Every path with variants also has an unpinned fallback row (vanilla where there is one), so a patched variant (Lanterns of Skyrim II, PGPatcher) still uses the table. Rows for vanilla fxfirewithembers01_lite (the Dragonsreach throne braziers: one flame each) and the Wind Flames on Log Fires fxfirewithemberslogs01 variant. 40 mesh paths, 97 rows.
 - Campfire.json: plainLook - the Default Fire drawn with the Hrimland renderer's own math (no top fade, cool tint, hot core, highlight limit or card tint).
