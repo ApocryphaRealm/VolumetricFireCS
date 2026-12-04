@@ -1303,7 +1303,7 @@
   ],
   "clutter\\giant\\giantcampfire01burning.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -1425,7 +1425,7 @@
       "gain": 1.06
      }
     ],
-    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413",
+    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -1464,7 +1464,7 @@
     "signature": "ebcc3cec"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -1586,7 +1586,7 @@
       "gain": 1.06
      }
     ],
-    "note": "1 card(s) card; flames 292 x 281 x 242; bed 303 x 277; 8 copy(ies) 4 x 4 over 292 x 281",
+    "note": "1 card(s) card; flames 292 x 281 x 242; bed 303 x 277; 8 copy(ies) 4 x 4 over 292 x 281; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -1625,7 +1625,7 @@
     "signature": "8ec7bda0"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -1747,7 +1747,7 @@
       "gain": 1.06
      }
     ],
-    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; any other mesh at this path",
+    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -1787,7 +1787,7 @@
   ],
   "clutter\\giant\\giantcampfire01burningnoland.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -1909,7 +1909,7 @@
       "gain": 0.99
      }
     ],
-    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413",
+    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -1948,7 +1948,7 @@
     "signature": "c3e76862"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2070,7 +2070,7 @@
       "gain": 0.99
      }
     ],
-    "note": "1 card(s) card; flames 292 x 281 x 242; bed 303 x 277; 8 copy(ies) 4 x 4 over 292 x 281",
+    "note": "1 card(s) card; flames 292 x 281 x 242; bed 303 x 277; 8 copy(ies) 4 x 4 over 292 x 281; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -2109,7 +2109,7 @@
     "signature": "2a6390ce"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2231,7 +2231,7 @@
       "gain": 0.99
      }
     ],
-    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; any other mesh at this path",
+    "note": "1 card(s) card; flames 423 x 413 x 341; bed 428 x 393; 8 copy(ies) 4 x 4 over 423 x 413; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -2271,7 +2271,7 @@
   ],
   "clutter\\woodfires\\campfire01burning.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2348,7 +2348,7 @@
       "gain": 0.94
      }
     ],
-    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97",
+    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -2387,7 +2387,7 @@
     "signature": "dba4321d"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2464,7 +2464,7 @@
       "gain": 0.94
      }
     ],
-    "note": "3 card(s) card; flames 50 x 28 x 48; bed 121 x 121; 5 copy(ies) 3 x 3 over 84 x 84",
+    "note": "3 card(s) card; flames 50 x 28 x 48; bed 121 x 121; 5 copy(ies) 3 x 3 over 84 x 84; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -2537,7 +2537,7 @@
     "signature": "8cf09df3"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2614,7 +2614,7 @@
       "gain": 0.94
      }
     ],
-    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; any other mesh at this path",
+    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -2654,7 +2654,7 @@
   ],
   "clutter\\woodfires\\campfire01landburning.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2731,7 +2731,7 @@
       "gain": 1.01
      }
     ],
-    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97",
+    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -2770,7 +2770,7 @@
     "signature": "e32857d4"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2847,7 +2847,7 @@
       "gain": 1.01
      }
     ],
-    "note": "3 card(s) card; flames 50 x 28 x 48; bed 121 x 121; 5 copy(ies) 3 x 3 over 84 x 84",
+    "note": "3 card(s) card; flames 50 x 28 x 48; bed 121 x 121; 5 copy(ies) 3 x 3 over 84 x 84; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -2920,7 +2920,7 @@
     "signature": "ffdd3b04"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -2997,7 +2997,7 @@
       "gain": 1.01
      }
     ],
-    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; any other mesh at this path",
+    "note": "1 card(s) particles; flames 48 x 48 x 50; bed 129 x 138; 5 copy(ies) 3 x 3 over 91 x 97; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -3037,7 +3037,7 @@
   ],
   "clutter\\woodfires\\fireplacewood01burning.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -3099,7 +3099,7 @@
       "gain": 1.08
      }
     ],
-    "note": "3 card(s) card/particles; flames 86 x 57 x 88; bed 105 x 99; 4 copy(ies) 2 x 2 over 86 x 70",
+    "note": "3 card(s) card/particles; flames 86 x 57 x 88; bed 105 x 99; 4 copy(ies) 2 x 2 over 86 x 70; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -3172,7 +3172,7 @@
     "signature": "a0d365f2"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -3234,7 +3234,7 @@
       "gain": 1.08
      }
     ],
-    "note": "2 card(s) card; flames 56 x 31 x 48; bed 64 x 58; 4 copy(ies) 2 x 2 over 56 x 41",
+    "note": "2 card(s) card; flames 56 x 31 x 48; bed 64 x 58; 4 copy(ies) 2 x 2 over 56 x 41; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -3307,7 +3307,7 @@
     "signature": "b365b15b"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -3369,7 +3369,7 @@
       "gain": 1.08
      }
     ],
-    "note": "3 card(s) card/particles; flames 86 x 57 x 88; bed 105 x 99; 4 copy(ies) 2 x 2 over 86 x 70; any other mesh at this path",
+    "note": "3 card(s) card/particles; flames 86 x 57 x 88; bed 105 x 99; 4 copy(ies) 2 x 2 over 86 x 70; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "particles",
@@ -4022,7 +4022,7 @@
   ],
   "dlc02\\effects\\fxfirewithemberslogs01.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -4099,7 +4099,7 @@
       "gain": 0.96
      }
     ],
-    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67",
+    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -4172,7 +4172,7 @@
     "signature": "2ab51197"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -4249,7 +4249,7 @@
       "gain": 0.96
      }
     ],
-    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; any other mesh at this path",
+    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -9906,7 +9906,7 @@
   ],
   "effects\\fxfirewithemberslogs01.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -9983,7 +9983,7 @@
       "gain": 1.02
      }
     ],
-    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67",
+    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -10056,7 +10056,7 @@
     "signature": "4ba8f6b5"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10133,7 +10133,7 @@
       "gain": 1.02
      }
     ],
-    "note": "2 card(s) card; flames 47 x 27 x 41; bed 100 x 100; 5 copy(ies) 3 x 3 over 70 x 70",
+    "note": "2 card(s) card; flames 47 x 27 x 41; bed 100 x 100; 5 copy(ies) 3 x 3 over 70 x 70; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -10206,7 +10206,7 @@
     "signature": "73589afb"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10268,7 +10268,7 @@
       "gain": 1.05
      }
     ],
-    "note": "3 card(s) card; flames 64 x 31 x 48; bed 100 x 100; 4 copy(ies) 2 x 2 over 70 x 70",
+    "note": "3 card(s) card; flames 64 x 31 x 48; bed 100 x 100; 4 copy(ies) 2 x 2 over 70 x 70; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Wind Flames on Log Fires",
     "look": {
      "source": "card",
@@ -10341,7 +10341,7 @@
     "signature": "bc739ad5"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10418,7 +10418,7 @@
       "gain": 1.02
      }
     ],
-    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; any other mesh at this path",
+    "note": "2 card(s) card; flames 49 x 49 x 43; bed 96 x 96; 5 copy(ies) 3 x 3 over 67 x 67; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "vanilla",
     "look": {
      "source": "card",
@@ -10492,7 +10492,7 @@
   ],
   "effects\\fxfirewithemberslogs02.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10554,7 +10554,7 @@
       "gain": 0.98
      }
     ],
-    "note": "2 card(s) card; flames 56 x 31 x 48; bed 98 x 98; 4 copy(ies) 2 x 2 over 69 x 69",
+    "note": "2 card(s) card; flames 56 x 31 x 48; bed 98 x 98; 4 copy(ies) 2 x 2 over 69 x 69; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -10627,7 +10627,7 @@
     "signature": "05737850"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10689,7 +10689,7 @@
       "gain": 0.98
      }
     ],
-    "note": "2 card(s) card; flames 56 x 31 x 48; bed 98 x 98; 4 copy(ies) 2 x 2 over 69 x 69; any other mesh at this path",
+    "note": "2 card(s) card; flames 56 x 31 x 48; bed 98 x 98; 4 copy(ies) 2 x 2 over 69 x 69; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -10763,7 +10763,7 @@
   ],
   "effects\\fxfirewithemberslogs03.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10825,7 +10825,7 @@
       "gain": 0.86
      }
     ],
-    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95",
+    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -10898,7 +10898,7 @@
     "signature": "39495bbf"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -10960,7 +10960,7 @@
       "gain": 0.86
      }
     ],
-    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; any other mesh at this path",
+    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -11034,7 +11034,7 @@
   ],
   "effects\\fxfirewithemberslogs04.nif": [
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -11096,7 +11096,7 @@
       "gain": 0.97
      }
     ],
-    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95",
+    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",
@@ -11169,7 +11169,7 @@
     "signature": "f265462f"
    },
    {
-    "fire": "translated",
+    "fire": "defaultfire",
     "kind": "Campfire",
     "volumes": [
      {
@@ -11231,7 +11231,7 @@
       "gain": 0.97
      }
     ],
-    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; any other mesh at this path",
+    "note": "4 card(s) card; flames 56 x 31 x 63; bed 136 x 136; 4 copy(ies) 2 x 2 over 95 x 95; any other mesh at this path; tuned: round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)",
     "source": "Embers XD 3.3.0",
     "look": {
      "source": "card",

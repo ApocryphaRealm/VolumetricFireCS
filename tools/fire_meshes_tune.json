@@ -164,6 +164,46 @@
     }
    ],
    "why": "a brazier bowl (the Dragonsreach throne braziers): one flame, as the Hrimland brazier, its foot raised 12 units and 56 tall so the flame stands above the bowl rim (round 2: hidden in the bowl)"
+  },
+  "clutter\\woodfires\\campfire01burning.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "clutter\\woodfires\\campfire01landburning.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "clutter\\woodfires\\fireplacewood01burning.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "clutter\\giant\\giantcampfire01burning.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "clutter\\giant\\giantcampfire01burningnoland.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "effects\\fxfirewithemberslogs01.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "effects\\fxfirewithemberslogs02.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "effects\\fxfirewithemberslogs03.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "effects\\fxfirewithemberslogs04.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
+  },
+  "dlc02\\effects\\fxfirewithemberslogs01.nif": {
+   "fire": "defaultfire",
+   "why": "round 8: campfires / log piles drawn as the Default Fire (owner 17:15: the translated Riverwood campfire looked bad)"
   }
  },
  "references": {

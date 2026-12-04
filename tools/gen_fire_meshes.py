@@ -333,6 +333,8 @@ def main():
                         v["size"] = [round(x * t["scale"], 1) for x in v["size"]]
                     if "offset" in t:
                         v["offset"] = [round(v["offset"][k] + t["offset"][k], 1) for k in range(3)]
+                if t.get("fire"):     # the fire chosen for this mesh after seeing it in game (one word)
+                    r["fire"] = t["fire"]
                 if t.get("suppress"):
                     r["suppress"] = True
                     r["volumes"] = []
