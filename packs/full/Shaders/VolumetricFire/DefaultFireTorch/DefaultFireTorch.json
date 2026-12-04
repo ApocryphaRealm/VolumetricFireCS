@@ -1,0 +1,151 @@
+{
+ "kind": "DefaultFireTorch",
+ "frames": 69,
+ "fps": 30.0,
+ "resolution": [
+  44,
+  36,
+  92
+ ],
+ "sizeUnits": [
+  74.67,
+  59.73,
+  155.87
+ ],
+ "originUnits": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "voxelCm": 2.420290012152088,
+ "refFlameRadius": 17.4,
+ "anchorDrop": 0.2,
+ "flamePeak": 2.099609375,
+ "densityPeak": 9.999999974752427e-07,
+ "encoding": "BC1: r = (T-temp_lo)/(temp_hi-temp_lo), g = sqrt(flame/flame_peak), b = sqrt(density/density_peak)",
+ "look": {
+  "FlameGain": 1.0,
+  "Emission": 0.675,
+  "ShapePow": 2.2,
+  "Intensity": 64.0,
+  "RemapRamp": 1.0,
+  "GradEnd": 1.0,
+  "SharpFlames": 1.5,
+  "SharpTemp": 0.0,
+  "SharpSmoke": 1.5,
+  "SharpMip": 2.0,
+  "SmokeAbsorb": 0.0,
+  "SmokeAlbedo": 0.0,
+  "SmokeAmbient": 0.0,
+  "FlameAbsorb": 0.075,
+  "ScatterGain": 0.0,
+  "ScatterMip": 3.3,
+  "ShadowDensity": 0.0,
+  "ShadowSteps": 0,
+  "ShadowVox": 8,
+  "ScatterColour": [
+   1.0,
+   0.47,
+   0.15
+  ],
+  "Yellow": 0.0,
+  "CoreKnee": 0.0,
+  "YellowLo": 0.2,
+  "YellowHi": 0.45,
+  "SmokeClear": 0.0,
+  "StepVox": 1.0,
+  "MaxSteps": 512,
+  "CoolAbsorb": 0.45,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35,
+  "Gradient": [
+   [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   [
+    0.046,
+    0,
+    0,
+    0
+   ],
+   [
+    0.153,
+    132,
+    52,
+    0
+   ],
+   [
+    0.189,
+    255,
+    190,
+    147
+   ],
+   [
+    0.213,
+    211,
+    83,
+    0
+   ],
+   [
+    0.314,
+    0,
+    0,
+    0
+   ],
+   [
+    0.434,
+    0,
+    0,
+    0
+   ],
+   [
+    0.47,
+    132,
+    52,
+    0
+   ],
+   [
+    0.597,
+    255,
+    121,
+    38
+   ],
+   [
+    0.71,
+    132,
+    52,
+    0
+   ],
+   [
+    0.767,
+    255,
+    162,
+    104
+   ],
+   [
+    0.815,
+    0,
+    0,
+    0
+   ],
+   [
+    1.0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "source": "our own EmberGen export cf_df_one_temp: EmberGen's Default Fire (its sim, shading and gradient), domain raised so the tips fade inside it, prepared loop of 138 frames, voxel 0.667 cm, every frame 1 mip level(s) down (tools/mip_kind.py): the same fire, 44 x 36 x 92",
+ "flameBase": 0.016,
+ "flameTop": 0.56,
+ "format": 2,
+ "frameStep": 2,
+ "plainLook": true,
+ "small": true,
+ "refFlameHeight": 84.8,
+ "line": false
+}
