@@ -19,12 +19,17 @@ How a row is made (the same rules the feature's detection uses, Detection.ini de
   extent       a card mesh's vertices; a particle flame's emitter (its footprint) and rise (speed x life + a particle, at
                least 1.25 x the emitter's width);
                cards much larger than the rest (a coal base) are left out
-  volume       the flames' foot centred on the cards, their visible height (75 % of a card's height, a particle's rise),
-               the kind at its own proportions, its flames no wider than 1.5 x the footprint; a footprint much longer than
-               wide (a hearth, a pit) gets copies along its length, each its own height, turn and point of the loop
+  bed          the mesh's own burning wood / coals / ash shapes (not the stones): the fire covers 70 % of them (at least
+               the cards' footprint)
+  volumes      copies of the kind TILED across the bed, never one stretched: each copy's flames as tall as the original
+               flames (75 % of a card's height, a particle's rise), capped at the bed's narrower side; the kind at its own
+               proportions, copies about 1.5 flame widths apart - a long bed (a hearth) one row along its length, a wide
+               one a grid (checkerboard from 3 x 3), the middle copies tallest; each its own turn and point of the loop
+  fallback     a path with variants also gets an unpinned row (the vanilla one where there is one): a variant no source
+               here has (a patched mesh) still uses the path's placement rather than being measured
   torches      torch-sized fires are left out: the feature measures them from their card, once, as before
 """
-import argparse, json, math, os, sys
+import argparse, copy, json, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nifread import Nif, SHAPES, PARTICLES, apply, emitters, IDENTITY  # noqa: E402
@@ -41,6 +46,12 @@ MAX_TILES = 12
 WIDTH_CAP = 1.5
 CARD_VISIBLE = 0.75
 GEOMETRY = SHAPES + PARTICLES + ("NiTriShape", "NiTriStrips", "BSSegmentedTriShape")
+BED_NAMES = ["coal", "burningwood", "wood", "log", "ash"]
+BED_NOT = ["flame", "smoke", "glow", "warp", "heat", "land"]
+BED_FILL = 0.7       # the flames cover this share of the bed
+SPACING = 1.5        # copies this many flame widths apart
+MAX_GRID = 9         # copies on a wide bed (a line keeps MAX_TILES)
+HEIGHT_CAP = 1.0     # a copy's flames no taller than this x the bed's narrower side
 
 
 def lower(s):
@@ -69,7 +80,7 @@ def read_mesh(path, model):
     nif = Nif(open(path, "rb").read())
     objs = nif.walk()
     xf_of = {i: xf for i, t, name, par, xf, fl in objs}
-    names, cards, small = [], [], False
+    names, cards, small, bed = [], [], False, []
     emit = emitters(nif)
     for i, t, name, par, xf, fl in objs:
         if t not in GEOMETRY:
@@ -78,6 +89,10 @@ def read_mesh(path, model):
         if t not in SHAPES + PARTICLES:
             continue
         centre, radius, sh, verts = nif.shape(i)
+        own = lower(name)
+        if verts and any_of(own, BED_NAMES) and not any_of(own, BED_NOT) and ("rock" not in own or "burningwood" in own):
+            w = [apply(xf, v) for v in verts]
+            bed.append(([min(p[k] for p in w) for k in range(3)], [max(p[k] for p in w) for k in range(3)]))
         fx = nif.effect(sh)
         if not fx:
             continue
@@ -108,40 +123,84 @@ def read_mesh(path, model):
             c = apply(xf, centre)
             r = radius * xf[2]
             cards.append((name, [c[0] - r, c[1] - r, c[2] - r], [c[0] + r, c[1] + r, c[2] - r + 2 * CARD_VISIBLE * r], "sphere"))
-    return signature(names), cards, small or any_of(model, SMALL)
+    # a flame-named heat-haze card drawn through the flame palette is the flame when there is no other (vanilla
+    # fxfirewithembers01_lite: the Dragonsreach throne braziers) - the feature's rule too
+    if not cards:
+        for i, t, name, par, xf, fl in objs:
+            if t not in SHAPES:
+                continue
+            centre, radius, sh, verts = nif.shape(i)
+            fx = nif.effect(sh)
+            own = lower(name)
+            if fx and verts and "flame" in own and not any_of(own, IGNORE_NAMES + ["warp"]) and any_of(lower(fx[1]), FLAME_TEXTURES):
+                w = [apply(xf, v) for v in verts]
+                lo = [min(p[k] for p in w) for k in range(3)]
+                hi = [max(p[k] for p in w) for k in range(3)]
+                hi[2] = lo[2] + CARD_VISIBLE * (hi[2] - lo[2])
+                cards.append((name, lo, hi, "haze card"))
+    return signature(names), cards, small or any_of(model, SMALL), bed
 
 
-def make_row(model, cards, kind):
+def make_row(model, cards, kind, bed=()):
     sizes = sorted(max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) for _, lo, hi, _ in cards)
     limit = 2.5 * sizes[len(sizes) // 2]
     kept = [c for c in cards if max(c[2][0] - c[1][0], c[2][1] - c[1][1], c[2][2] - c[1][2]) <= limit] or cards
     lo = [min(c[1][k] for c in kept) for k in range(3)]
     hi = [max(c[2][k] for c in kept) for k in range(3)]
-    ex, ey = max(hi[0] - lo[0], 1.0), max(hi[1] - lo[1], 1.0)
-    along_x = ex >= ey
-    length, width = max(ex, ey), min(ex, ey)
     height = max(hi[2] - lo[2], 1.0)
+    # the footprint: 70 % of the bed (its own wood / coals), at least the cards'; centred on the bed
+    cx, cy = 0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1])
+    fx, fy = max(hi[0] - lo[0], 1.0), max(hi[1] - lo[1], 1.0)
+    bed_note = ""
+    if bed:
+        blo = [min(b[0][k] for b in bed) for k in range(2)]
+        bhi = [max(b[1][k] for b in bed) for k in range(2)]
+        bx, by = BED_FILL * (bhi[0] - blo[0]), BED_FILL * (bhi[1] - blo[1])
+        if bx * by > fx * fy:
+            cx, cy = 0.5 * (blo[0] + bhi[0]), 0.5 * (blo[1] + bhi[1])
+        fx, fy = max(fx, bx), max(fy, by)
+        bed_note = "; bed %.0f x %.0f" % (bhi[0] - blo[0], bhi[1] - blo[1])
     band = (kind["flameTop"] - kind["flameBase"]) * kind["sizeUnits"][2]
     flame_w = 2.0 * kind["refFlameRadius"]
-    s = min(height / band, WIDTH_CAP * width / flame_w)
-    tiles = 1
-    if length > TILE_RATIO * width:
-        tiles = max(1, min(MAX_TILES, round(length / max(0.9 * flame_w * s, 1.0))))
-    step = length / tiles
+    h = min(height, HEIGHT_CAP * min(fx, fy)) if bed else height
+    s = h / band
+    w = flame_w * s                     # a copy's flame width
+    nx = max(1, round(fx / (SPACING * w)))
+    ny = max(1, round(fy / (SPACING * w)))
+    line = max(fx, fy) > TILE_RATIO * min(fx, fy)
+    if line:                            # a hearth: one row along its length
+        if fx >= fy:
+            nx, ny = min(nx, MAX_TILES), 1
+        else:
+            nx, ny = 1, min(ny, MAX_TILES)
+    cells = [(i, j) for i in range(nx) for j in range(ny)]
+    if nx >= 3 and ny >= 3:
+        cells = [(i, j) for i, j in cells if (i + j) % 2 == 0]
+    while len(cells) > (MAX_TILES if line else MAX_GRID):
+        nx, ny = max(1, nx - (nx >= ny)), max(1, ny - (ny > nx))
+        cells = [(i, j) for i in range(nx) for j in range(ny)]
+        if nx >= 3 and ny >= 3:
+            cells = [(i, j) for i, j in cells if (i + j) % 2 == 0]
     vols = []
-    for t in range(tiles):
-        h = h32(model, t)
-        st = s * (0.85 + 0.15 * (h % 1000) / 1000.0) if tiles > 1 else s
-        c = [0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), lo[2]]
-        if tiles > 1:
-            c[0 if along_x else 1] += (t + 0.5) * step - 0.5 * length
-        v = {"offset": [round(x, 1) for x in c], "size": [round(st * flame_w, 1), round(st * flame_w, 1), round(st * band, 1)],
-             "yaw": round(((h >> 8) % 360) if tiles > 1 else 0.0, 1)}
+    rmax = math.hypot(0.5 * fx, 0.5 * fy) or 1.0
+    for t, (i, j) in enumerate(cells):
+        hh = h32(model, t)
+        px = cx + ((i + 0.5) / nx - 0.5) * fx
+        py = cy + ((j + 0.5) / ny - 0.5) * fy
+        if len(cells) > 1:              # a little off the grid, the middle copies taller
+            px += ((hh % 101) / 100.0 - 0.5) * 0.2 * fx / nx
+            py += (((hh >> 7) % 101) / 100.0 - 0.5) * 0.2 * fy / ny
+        r = math.hypot(px - cx, py - cy) / rmax
+        st = s * (1.0 - 0.25 * r) * (0.92 + 0.08 * ((hh >> 3) % 1000) / 1000.0) if len(cells) > 1 else s
+        v = {"offset": [round(px, 1), round(py, 1), round(lo[2], 1)],
+             "size": [round(st * flame_w, 1), round(st * flame_w, 1), round(st * band, 1)],
+             "yaw": round(((hh >> 8) % 360) if len(cells) > 1 else 0.0, 1)}
         if t > 0:
             v["phase"] = round(7.3 * t, 1)
-            v["gain"] = round(0.85 + 0.25 * ((h // 1000) % 1000) / 1000.0, 2)
+            v["gain"] = round(0.85 + 0.25 * ((hh // 1000) % 1000) / 1000.0, 2)
         vols.append(v)
-    note = "%d card(s) %s; flames %.0f x %.0f x %.0f" % (len(kept), "/".join(sorted({c[3] for c in kept})), ex, ey, height)
+    note = "%d card(s) %s; flames %.0f x %.0f x %.0f%s; %d copy(ies) %d x %d over %.0f x %.0f" % (
+        len(kept), "/".join(sorted({c[3] for c in kept})), hi[0] - lo[0], hi[1] - lo[1], height, bed_note, len(cells), nx, ny, fx, fy)
     return {"kind": kind["kind"], "volumes": vols, "note": note}
 
 
@@ -169,7 +228,7 @@ def main():
                 if any_of(model, IGNORE_PATHS) or model.startswith("mps\\"):
                     continue
                 try:
-                    sig, cards, small = read_mesh(full, model)
+                    sig, cards, small, bed = read_mesh(full, model)
                 except Exception as e:  # an odd mesh: left to the feature's measuring
                     skipped.append("%s (%s: %s)" % (model, label, e))
                     continue
@@ -177,7 +236,7 @@ def main():
                     continue
                 if small or max(c[2][2] for c in cards) - min(c[1][2] for c in cards) < MIN_FLAME_HEIGHT / 4:  # small meshes may be placed scaled up (Dragonsreach: x2)
                     continue
-                row = make_row(model, cards, kind)
+                row = make_row(model, cards, kind, bed)
                 row["source"] = label
                 found.setdefault(model, {}).setdefault(sig, row)
     out = {"comment": "Volumetric Fire - FireMeshes.json: the volumes that replace each fire mesh's flame cards, in the mesh's own space "
@@ -188,13 +247,14 @@ def main():
         variants = found[model]
         rows = []
         for sig, row in variants.items():
-            r = dict(row)
+            r = copy.deepcopy(row)
             r["signature"] = "%08x" % sig
             rows.append(r)
-        if len(variants) == 1:
-            r = dict(next(iter(variants.values())))
-            r["note"] += "; any mesh at this path"
-            rows.append(r)
+        # the unpinned fallback: the only variant, else the vanilla one, else the first
+        base = next((r for r in variants.values() if r.get("source") == "vanilla"), next(iter(variants.values())))
+        r = copy.deepcopy(base)
+        r["note"] += "; any other mesh at this path"
+        rows.append(r)
         out["meshes"][model] = rows
     if a.tune:
         tune = json.load(open(a.tune))

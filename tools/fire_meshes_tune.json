@@ -1,42 +1,6 @@
 {
  "comment": "Hand corrections to the generated FireMeshes.json rows (tools/gen_fire_meshes.py --tune). meshes: per model path (optionally one source's variant): scale, offset [dx, dy, dz], volumes (replace), suppress. references: rows for single references, key 'plugin|local formid' - stacked fires drawn once.",
  "meshes": {
-  "clutter\\woodfires\\campfire01burning.nif": {
-   "source": "vanilla",
-   "volumes": [
-    {
-     "offset": [
-      0,
-      0,
-      8
-     ],
-     "size": [
-      20.5,
-      20.5,
-      50
-     ]
-    }
-   ],
-   "why": "vanilla particle flames: rooted at the emitter in the log pile, 50 units of flame (the fuel-measured height in the 274298b AE run was 47)"
-  },
-  "clutter\\woodfires\\campfire01landburning.nif": {
-   "source": "vanilla",
-   "volumes": [
-    {
-     "offset": [
-      0,
-      0,
-      8
-     ],
-     "size": [
-      20.5,
-      20.5,
-      50
-     ]
-    }
-   ],
-   "why": "as campfire01burning"
-  },
   "effects\\fxfirewithembers02.nif": {
    "source": "vanilla",
    "volumes": [
@@ -183,6 +147,23 @@
     }
    ],
    "why": "vanilla: three small flames on a coal bed, one volume at each flame card (the Dragonsreach pits place it at scale 2)"
+  },
+  "effects\\fxfirewithembers01_lite.nif": {
+   "volumes": [
+    {
+     "offset": [
+      0.0,
+      -4.0,
+      2.0
+     ],
+     "size": [
+      19.7,
+      19.7,
+      48.0
+     ]
+    }
+   ],
+   "why": "a brazier bowl (the Dragonsreach throne braziers): one flame, as the Hrimland brazier - tiling four small copies in a bowl looked busy and cost four volumes per brazier"
   }
  },
  "references": {
