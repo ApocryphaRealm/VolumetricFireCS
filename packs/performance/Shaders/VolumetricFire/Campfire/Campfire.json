@@ -143,5 +143,6 @@
  "flameBase": 0.016,
  "flameTop": 0.56,
  "format": 2,
- "frameStep": 2
+ "frameStep": 2,
+ "plainLook": true
 }
