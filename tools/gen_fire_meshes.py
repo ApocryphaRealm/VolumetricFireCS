@@ -34,6 +34,7 @@ import argparse, copy, json, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nifread import Nif, SHAPES, PARTICLES, apply, emitters, IDENTITY  # noqa: E402
+import translate_look  # noqa: E402
 
 FLAME_TEXTURES = ["fireatlas", "gradflame"]
 IGNORE_TEXTURES = ["vaportile", "smoke", "glow"]
@@ -85,6 +86,7 @@ def read_mesh(path, model):
     objs = nif.walk()
     xf_of = {i: xf for i, t, name, par, xf, fl in objs}
     names, cards, small, bed = [], [], False, []
+    looks = []  # (preference, look): the translated mode's flame, a flame-atlas card first
     emit = emitters(nif)
     for i, t, name, par, xf, fl in objs:
         if t not in GEOMETRY:
@@ -103,6 +105,15 @@ def read_mesh(path, model):
         src, grey, f1, ctrl = lower(fx[0]), lower(fx[1]), fx[2], fx[3]
         own = lower(name)
         if any_of(src, IGNORE_TEXTURES) or any_of(own, IGNORE_NAMES):
+            # not a flame card for the placement, but a heat-haze card drawn through the flame palette is part of the
+            # fire's look (the glow it stands in): the translated volume's second layer
+            if verts and "vaportile" in src and any_of(grey, FLAME_TEXTURES) and not any_of(own, ["smoke", "glow", "warp"]):
+                try:
+                    lk = translate_look.card_look(nif, i, sh, xf)
+                    if lk:
+                        looks.append((3, lk))
+                except Exception:
+                    pass
             continue
         flame = any_of(src, FLAME_TEXTURES) or any_of(grey, FLAME_TEXTURES)
         if not flame and ctrl and (f1 & 0x30) == 0x30:
@@ -117,7 +128,15 @@ def read_mesh(path, model):
             hi = [max(p[k] for p in w) for k in range(3)]
             hi[2] = lo[2] + CARD_VISIBLE * (hi[2] - lo[2])
             cards.append((name, lo, hi, "card"))
+            try:
+                lk = translate_look.card_look(nif, i, sh, xf)
+                if lk:
+                    looks.append((0 if "atlas" in lk["tex"] else 1, lk))
+            except Exception:
+                pass
         elif i in emit:
+            if emit[i]:
+                looks.append((0 if "atlas" in src else 1, translate_look.particle_look(nif, sh, emit[i][0][4])))
             for obj, et, dims, speed, life, prad in emit[i]:
                 at = apply(xf_of.get(obj, xf), [0.0, 0.0, 0.0])
                 half = 0.5 * max(dims[0], dims[1]) + 0.25 * prad
@@ -142,7 +161,21 @@ def read_mesh(path, model):
                 hi = [max(p[k] for p in w) for k in range(3)]
                 hi[2] = lo[2] + CARD_VISIBLE * (hi[2] - lo[2])
                 cards.append((name, lo, hi, "haze card"))
-    return signature(names), cards, small or any_of(model, SMALL), bed
+                try:
+                    lk = translate_look.card_look(nif, i, sh, xf)
+                    if lk:
+                        looks.append((2, lk))
+                except Exception:
+                    pass
+    look = None
+    if looks:
+        # the translated flame: the mesh's main flame card, and its second card of another texture (the haze / base
+        # glow under it) as the volume's second layer - an original fire is usually two kinds of card
+        look = dict(min(looks, key=lambda x: x[0])[1])
+        other = [lk for p, lk in sorted(looks, key=lambda x: x[0]) if lk["tex"] != look["tex"]]
+        if other:
+            look["second"] = other[0]
+    return signature(names), cards, small or any_of(model, SMALL), bed, look
 
 
 def make_row(model, cards, kind, bed=()):
@@ -240,7 +273,7 @@ def main():
                 if any_of(model, IGNORE_PATHS) or model.startswith("mps\\"):
                     continue
                 try:
-                    sig, cards, small, bed = read_mesh(full, model)
+                    sig, cards, small, bed, look = read_mesh(full, model)
                 except Exception as e:  # an odd mesh: left to the feature's measuring
                     skipped.append("%s (%s: %s)" % (model, label, e))
                     continue
@@ -250,9 +283,14 @@ def main():
                     continue
                 row = make_row(model, cards, kind, bed)
                 row["source"] = label
+                if look:
+                    row["look"] = look
                 found.setdefault(model, {}).setdefault(sig, row)
     out = {"comment": "Volumetric Fire - FireMeshes.json: the volumes that replace each fire mesh's flame cards, in the mesh's own space "
-                      "(offset = the flames' bottom centre, size = w, d, h of the drawn flames, yaw in degrees, phase in seconds). "
+                      "(offset = the flames' bottom centre, size = w, d, h of the drawn flames, yaw in degrees, phase in seconds); "
+                      "look = the mesh's own flame card (texture, palette, texture window, scroll period, vertex alpha / red ramps, "
+                      "width / height, emissive multiple, base colour; second = the haze / glow card under it), drawn as the volume "
+                      "in the translated mode. "
                       "Generated by tools/gen_fire_meshes.py from the meshes' own flame cards, then tools/fire_meshes_tune.json.",
            "meshes": {}, "references": {}}
     for model in sorted(found):
