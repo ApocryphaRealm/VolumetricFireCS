@@ -1,0 +1,226 @@
+"""gen_fire_meshes.py - write FireMeshes.json, Volumetric Fire's translation table: for every fire mesh, the volume(s) that
+replace its flame cards, in the mesh's own space. The game places them through each reference's own transform, once, when
+its 3D loads - nothing is measured at run time, so nothing can jump.
+
+usage: python -I gen_fire_meshes.py --kind <Campfire.json> --out <FireMeshes.json> [--tune <tune.json>]
+                                    --source "<label>=<folder holding meshes\\...>" [--source ...]
+
+  --source      a mesh tree to read, e.g. vanilla=<extracted BSA folder>, "Embers XD 3.3.0=<mod folder>". Each mesh path
+                gets one variant per distinct mesh found under that path; a variant is pinned to its mesh by a hash of its
+                geometry names (the same hash the feature computes from the loaded 3D), so vanilla and Embers XD rows of one
+                path never get mixed up. A path only one source has keeps an unpinned row too (any mesh at that path).
+  --kind        the round fire kind's json (its size, flame band and flame width set the drawn size)
+  --tune        hand corrections, applied last: {"meshes": {path: {"scale": f, "offset": [dx,dy,dz], "suppress": bool,
+                "volumes": [...]}}, "references": {"plugin|localid": row}}
+
+How a row is made (the same rules the feature's detection uses, Detection.ini defaults):
+  flame cards  effect-shader shapes whose source / palette texture names a flame texture, or palette-mapped scrolling cards
+               named flame / fire; not glow / smoke / ember / coal / heat-haze cards
+  extent       a card mesh's vertices; a particle flame's emitter (its footprint) and rise (speed x life + a particle, at
+               least 1.25 x the emitter's width);
+               cards much larger than the rest (a coal base) are left out
+  volume       the flames' foot centred on the cards, their visible height (75 % of a card's height, a particle's rise),
+               the kind at its own proportions, its flames no wider than 1.5 x the footprint; a footprint much longer than
+               wide (a hearth, a pit) gets copies along its length, each its own height, turn and point of the loop
+  torches      torch-sized fires are left out: the feature measures them from their card, once, as before
+"""
+import argparse, json, math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nifread import Nif, SHAPES, PARTICLES, apply, emitters, IDENTITY  # noqa: E402
+
+FLAME_TEXTURES = ["fireatlas", "gradflame"]
+IGNORE_TEXTURES = ["vaportile", "smoke", "glow"]
+IGNORE_NAMES = ["glow", "coal", "ember", "smoke"]
+FLAME_NAMES = ["flame", "fire"]
+SMALL = ["fireatlas06t", "torch", "candle", "lantern", "sconce"]
+IGNORE_PATHS = ["magic\\", "actors\\", "weapons\\", "impacteffects\\", "trailerfx\\", "effects\\ambient\\"]  # + effects that are not placed fires
+MIN_FLAME_HEIGHT = 40.0
+TILE_RATIO = 1.8
+MAX_TILES = 12
+WIDTH_CAP = 1.5
+CARD_VISIBLE = 0.75
+GEOMETRY = SHAPES + PARTICLES + ("NiTriShape", "NiTriStrips", "BSSegmentedTriShape")
+
+
+def lower(s):
+    return s.lower().replace("/", "\\")
+
+
+def any_of(s, pats):
+    return any(p and p in s for p in pats)
+
+
+def signature(names):
+    h = 2166136261
+    for ch in "|".join(sorted(lower(n) for n in names)).encode("latin1"):
+        h = ((h ^ ch) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def h32(*parts):
+    h = 2166136261
+    for ch in "|".join(str(p) for p in parts).encode("utf-8"):
+        h = ((h ^ ch) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def read_mesh(path, model):
+    nif = Nif(open(path, "rb").read())
+    objs = nif.walk()
+    xf_of = {i: xf for i, t, name, par, xf, fl in objs}
+    names, cards, small = [], [], False
+    emit = emitters(nif)
+    for i, t, name, par, xf, fl in objs:
+        if t not in GEOMETRY:
+            continue
+        names.append(name)
+        if t not in SHAPES + PARTICLES:
+            continue
+        centre, radius, sh, verts = nif.shape(i)
+        fx = nif.effect(sh)
+        if not fx:
+            continue
+        src, grey, f1, ctrl = lower(fx[0]), lower(fx[1]), fx[2], fx[3]
+        own = lower(name)
+        if any_of(src, IGNORE_TEXTURES) or any_of(own, IGNORE_NAMES):
+            continue
+        flame = any_of(src, FLAME_TEXTURES) or any_of(grey, FLAME_TEXTURES)
+        if not flame and ctrl and (f1 & 0x30) == 0x30:
+            flame = any_of(own + "|" + lower(par), FLAME_NAMES)
+        if not flame:
+            continue
+        if any_of(src + "|" + grey, SMALL):
+            small = True
+        if verts:
+            w = [apply(xf, v) for v in verts]
+            lo = [min(p[k] for p in w) for k in range(3)]
+            hi = [max(p[k] for p in w) for k in range(3)]
+            hi[2] = lo[2] + CARD_VISIBLE * (hi[2] - lo[2])
+            cards.append((name, lo, hi, "card"))
+        elif i in emit:
+            for obj, et, dims, speed, life, prad in emit[i]:
+                at = apply(xf_of.get(obj, xf), [0.0, 0.0, 0.0])
+                half = 0.5 * max(dims[0], dims[1]) + 0.25 * prad
+                rise = max(speed * life + prad, 1.25 * max(dims[0], dims[1]), 4.0)  # a short-lived flame puff still licks above its emitter
+                cards.append((name, [at[0] - half, at[1] - half, at[2]], [at[0] + half, at[1] + half, at[2] + rise], "particles"))
+        elif radius > 0.5:
+            c = apply(xf, centre)
+            r = radius * xf[2]
+            cards.append((name, [c[0] - r, c[1] - r, c[2] - r], [c[0] + r, c[1] + r, c[2] - r + 2 * CARD_VISIBLE * r], "sphere"))
+    return signature(names), cards, small or any_of(model, SMALL)
+
+
+def make_row(model, cards, kind):
+    sizes = sorted(max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) for _, lo, hi, _ in cards)
+    limit = 2.5 * sizes[len(sizes) // 2]
+    kept = [c for c in cards if max(c[2][0] - c[1][0], c[2][1] - c[1][1], c[2][2] - c[1][2]) <= limit] or cards
+    lo = [min(c[1][k] for c in kept) for k in range(3)]
+    hi = [max(c[2][k] for c in kept) for k in range(3)]
+    ex, ey = max(hi[0] - lo[0], 1.0), max(hi[1] - lo[1], 1.0)
+    along_x = ex >= ey
+    length, width = max(ex, ey), min(ex, ey)
+    height = max(hi[2] - lo[2], 1.0)
+    band = (kind["flameTop"] - kind["flameBase"]) * kind["sizeUnits"][2]
+    flame_w = 2.0 * kind["refFlameRadius"]
+    s = min(height / band, WIDTH_CAP * width / flame_w)
+    tiles = 1
+    if length > TILE_RATIO * width:
+        tiles = max(1, min(MAX_TILES, round(length / max(0.9 * flame_w * s, 1.0))))
+    step = length / tiles
+    vols = []
+    for t in range(tiles):
+        h = h32(model, t)
+        st = s * (0.85 + 0.15 * (h % 1000) / 1000.0) if tiles > 1 else s
+        c = [0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), lo[2]]
+        if tiles > 1:
+            c[0 if along_x else 1] += (t + 0.5) * step - 0.5 * length
+        v = {"offset": [round(x, 1) for x in c], "size": [round(st * flame_w, 1), round(st * flame_w, 1), round(st * band, 1)],
+             "yaw": round(((h >> 8) % 360) if tiles > 1 else 0.0, 1)}
+        if t > 0:
+            v["phase"] = round(7.3 * t, 1)
+            v["gain"] = round(0.85 + 0.25 * ((h // 1000) % 1000) / 1000.0, 2)
+        vols.append(v)
+    note = "%d card(s) %s; flames %.0f x %.0f x %.0f" % (len(kept), "/".join(sorted({c[3] for c in kept})), ex, ey, height)
+    return {"kind": kind["kind"], "volumes": vols, "note": note}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", action="append", required=True)
+    ap.add_argument("--kind", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--tune")
+    a = ap.parse_args()
+    kind = json.load(open(a.kind))
+    if kind.get("flameTop", -1) <= kind.get("flameBase", 0) + 0.05:
+        kind["flameTop"] = 0.45
+    found = {}   # model -> {signature: (label, row)}
+    skipped = []
+    for src in a.source:
+        label, folder = src.split("=", 1)
+        meshes = os.path.join(folder, "meshes")
+        for dirpath, _, files in os.walk(meshes):
+            for f in files:
+                if not f.lower().endswith(".nif"):
+                    continue
+                full = os.path.join(dirpath, f)
+                model = lower(os.path.relpath(full, meshes))
+                if any_of(model, IGNORE_PATHS) or model.startswith("mps\\"):
+                    continue
+                try:
+                    sig, cards, small = read_mesh(full, model)
+                except Exception as e:  # an odd mesh: left to the feature's measuring
+                    skipped.append("%s (%s: %s)" % (model, label, e))
+                    continue
+                if not cards:
+                    continue
+                if small or max(c[2][2] for c in cards) - min(c[1][2] for c in cards) < MIN_FLAME_HEIGHT / 4:  # small meshes may be placed scaled up (Dragonsreach: x2)
+                    continue
+                row = make_row(model, cards, kind)
+                row["source"] = label
+                found.setdefault(model, {}).setdefault(sig, row)
+    out = {"comment": "Volumetric Fire - FireMeshes.json: the volumes that replace each fire mesh's flame cards, in the mesh's own space "
+                      "(offset = the flames' bottom centre, size = w, d, h of the drawn flames, yaw in degrees, phase in seconds). "
+                      "Generated by tools/gen_fire_meshes.py from the meshes' own flame cards, then tools/fire_meshes_tune.json.",
+           "meshes": {}, "references": {}}
+    for model in sorted(found):
+        variants = found[model]
+        rows = []
+        for sig, row in variants.items():
+            r = dict(row)
+            r["signature"] = "%08x" % sig
+            rows.append(r)
+        if len(variants) == 1:
+            r = dict(next(iter(variants.values())))
+            r["note"] += "; any mesh at this path"
+            rows.append(r)
+        out["meshes"][model] = rows
+    if a.tune:
+        tune = json.load(open(a.tune))
+        for model, t in tune.get("meshes", {}).items():
+            model = lower(model)
+            for r in out["meshes"].get(model, []):
+                if t.get("source") and r.get("source") != t["source"]:
+                    continue
+                if "volumes" in t:
+                    r["volumes"] = t["volumes"]
+                for v in r["volumes"]:
+                    if "scale" in t:
+                        v["size"] = [round(x * t["scale"], 1) for x in v["size"]]
+                    if "offset" in t:
+                        v["offset"] = [round(v["offset"][k] + t["offset"][k], 1) for k in range(3)]
+                if t.get("suppress"):
+                    r["suppress"] = True
+                    r["volumes"] = []
+                r["note"] += "; tuned: " + t.get("why", "by hand")
+        out["references"] = {lower(k): v for k, v in tune.get("references", {}).items()}
+    json.dump(out, open(a.out, "w"), indent=1)
+    n = sum(len(v) for v in out["meshes"].values())
+    print("wrote %s: %d mesh path(s), %d row(s), %d reference row(s); %d mesh(es) unreadable" % (a.out, len(out["meshes"]), n, len(out["references"]), len(skipped)))
+    for s in skipped[:20]:
+        print("  unreadable:", s)
+
+
+if __name__ == "__main__":
+    main()
