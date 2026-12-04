@@ -3,142 +3,145 @@
  "frames": 69,
  "fps": 30.0,
  "resolution": [
-  80,
-  80,
-  144
+  88,
+  72,
+  184
  ],
  "sizeUnits": [
-  133.0,
-  133.0,
-  259.0
+  74.67,
+  59.73,
+  155.87
  ],
  "originUnits": [
   0.0,
   0.0,
   0.0
  ],
- "voxelCm": 2.569444572916667,
- "refFlameRadius": 50.0,
+ "voxelCm": 1.210145006076044,
+ "refFlameRadius": 17.4,
  "anchorDrop": 0.8,
- "flamePeak": 2.1875,
- "densityPeak": 0.045684814453125,
+ "flamePeak": 2.099609375,
+ "densityPeak": 9.999999974752427e-07,
  "encoding": "BC1: r = (T-temp_lo)/(temp_hi-temp_lo), g = sqrt(flame/flame_peak), b = sqrt(density/density_peak)",
  "look": {
-  "FlameGain": 1.1,
-  "Emission": 2.7,
-  "ShapePow": 2.0,
-  "Intensity": 1.0,
-  "SharpFlames": 3.0,
+  "FlameGain": 1.0,
+  "Emission": 0.675,
+  "ShapePow": 2.2,
+  "Intensity": 64.0,
+  "RemapRamp": 1.0,
+  "GradEnd": 1.0,
+  "SharpFlames": 1.5,
+  "SharpTemp": 0.0,
   "SharpSmoke": 1.5,
-  "SharpMip": 1.4,
-  "SmokeAbsorb": 0.35,
-  "SmokeAlbedo": 0.25,
-  "SmokeAmbient": 0.3,
-  "FlameAbsorb": 0.0645,
-  "ScatterGain": 3.0,
+  "SharpMip": 2.0,
+  "SmokeAbsorb": 0.0,
+  "SmokeAlbedo": 0.0,
+  "SmokeAmbient": 0.0,
+  "FlameAbsorb": 0.075,
+  "ScatterGain": 0.0,
   "ScatterMip": 3.3,
-  "ShadowDensity": 1.0,
-  "ShadowSteps": 3,
+  "ShadowDensity": 0.0,
+  "ShadowSteps": 0,
   "ShadowVox": 8,
   "ScatterColour": [
    1.0,
-   0.42,
-   0.12
+   0.47,
+   0.15
   ],
-  "Yellow": 0.3,
-  "CoreKnee": 0.3,
+  "Yellow": 0.0,
+  "CoreKnee": 0.0,
   "YellowLo": 0.2,
   "YellowHi": 0.45,
-  "SmokeClear": 2.0,
-  "StepVox": 1.25,
+  "SmokeClear": 0.0,
+  "StepVox": 1.0,
+  "MaxSteps": 512,
+  "CoolAbsorb": 0.45,
+  "CoolLo": 0.05,
+  "CoolHi": 0.35,
   "Gradient": [
    [
     0.0,
-    71,
-    25,
+    0,
+    0,
     0
    ],
    [
-    0.042,
-    247,
-    86,
+    0.046,
+    0,
+    0,
     0
    ],
    [
-    0.11,
-    232,
-    90,
-    25
+    0.153,
+    132,
+    52,
+    0
    ],
    [
-    0.184,
-    203,
-    92,
-    35
+    0.189,
+    255,
+    190,
+    147
    ],
    [
-    0.28,
-    219,
-    101,
-    34
+    0.213,
+    211,
+    83,
+    0
    ],
    [
-    0.393,
-    237,
-    110,
-    31
+    0.314,
+    0,
+    0,
+    0
    ],
    [
-    0.506,
-    254,
-    118,
-    28
+    0.434,
+    0,
+    0,
+    0
    ],
    [
-    0.605,
-    222,
-    143,
-    60
+    0.47,
+    132,
+    52,
+    0
    ],
    [
-    0.701,
-    254,
-    186,
-    92
+    0.597,
+    255,
+    121,
+    38
    ],
    [
-    0.788,
-    232,
-    164,
-    88
+    0.71,
+    132,
+    52,
+    0
    ],
    [
-    0.901,
-    198,
-    126,
-    81
+    0.767,
+    255,
+    162,
+    104
    ],
    [
-    0.958,
-    138,
-    88,
-    56
+    0.815,
+    0,
+    0,
+    0
    ],
    [
     1.0,
-    49,
-    30,
-    19
+    0,
+    0,
+    0
    ]
-  ],
-  "GradEnd": 0.85,
-  "CoolAbsorb": 0.387,
-  "CoolLo": 0.05,
-  "CoolHi": 0.35
+  ]
  },
- "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm",
- "flameBase": 0.16,
- "flameTop": 0.44,
+ "source": "our own EmberGen export cf_df_one_temp: EmberGen's Default Fire (its sim, shading and gradient), domain raised so the tips fade inside it, prepared loop of 138 frames, voxel 0.667 cm",
+ "flameBase": 0.016,
+ "flameTop": 0.56,
  "format": 2,
  "frameStep": 2
 }
