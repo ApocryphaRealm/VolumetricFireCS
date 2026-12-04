@@ -23,7 +23,7 @@ How a row is made (the same rules the feature's detection uses, Detection.ini de
                the cards' footprint)
   volumes      copies of the kind TILED across the bed, never one stretched: the middle copy's flames as tall as the
                original flames (75 % of a card's height, a particle's rise), capped at the bed's narrower side and at
-               130 units; the outer copies lower (55 % at the edge of a grid, 75 % at the ends of a row); the kind at its
+               130 units; the outer copies a little lower (90 % at the edge of a grid, 92 % at the ends of a row); the kind at its
                own proportions, copies about 1.5 flame widths apart - a long bed (a hearth) one row along its length, a
                wide one a grid (checkerboard from 3 x 3); each its own turn and point of the loop
   fallback     a path with variants also gets an unpinned row (the vanilla one where there is one): a variant no source
@@ -54,7 +54,8 @@ SPACING = 1.5        # copies this many flame widths apart
 MAX_GRID = 9         # copies on a wide bed (a line keeps MAX_TILES)
 HEIGHT_CAP = 1.0     # a copy's flames no taller than this x the bed's narrower side
 MAX_HEIGHT = 130.0   # ... and never taller than this (game units, in the mesh's space): a giant's campfire stays below the trees
-EDGE_HEIGHT = 0.55   # the outermost copies' height against the middle one (a fire peaks in its middle)
+EDGE_HEIGHT = 0.9    # the outermost copies' height against the middle one (a gentle peak in the middle)
+ROW_EDGE_HEIGHT = 0.92  # ... at the ends of a row (a hearth)
 
 
 def lower(s):
@@ -200,9 +201,9 @@ def make_row(model, cards, kind, bed=()):
         hh = h32(model, t)
         px, py = pos[t]
         r = math.hypot(px - cx, py - cy) / rmax
-        # a row (a hearth) peaks in its middle too, but more gently
-        edge = EDGE_HEIGHT if not line else 0.75
-        st = s * (1.0 - (1.0 - edge) * r * r) * (0.96 + 0.04 * ((hh >> 3) % 1000) / 1000.0) if len(cells) > 1 else s
+        # a gentle lift in the middle: the outer copies keep nearly the full height (a bed of flames, not a few tongues)
+        edge = EDGE_HEIGHT if not line else ROW_EDGE_HEIGHT
+        st = s * (1.0 - (1.0 - edge) * r * r) * (0.97 + 0.03 * ((hh >> 3) % 1000) / 1000.0) if len(cells) > 1 else s
         v = {"offset": [round(px, 1), round(py, 1), round(lo[2], 1)],
              "size": [round(st * flame_w, 1), round(st * flame_w, 1), round(st * band, 1)],
              "yaw": round(((hh >> 8) % 360) if len(cells) > 1 else 0.0, 1)}
