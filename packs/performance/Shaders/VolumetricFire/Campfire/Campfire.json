@@ -1,0 +1,141 @@
+{
+ "kind": "Campfire",
+ "frames": 69,
+ "fps": 30.0,
+ "resolution": [
+  64,
+  64,
+  112
+ ],
+ "sizeUnits": [
+  133.0,
+  133.0,
+  259.0
+ ],
+ "originUnits": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "voxelCm": 3.30357159375,
+ "refFlameRadius": 50.0,
+ "anchorDrop": 0.8,
+ "flamePeak": 2.1875,
+ "densityPeak": 0.045684814453125,
+ "encoding": "BC1: r = (T-temp_lo)/(temp_hi-temp_lo), g = sqrt(flame/flame_peak), b = sqrt(density/density_peak)",
+ "look": {
+  "FlameGain": 1.1,
+  "Emission": 1.5,
+  "ShapePow": 2.0,
+  "Intensity": 1.0,
+  "SharpFlames": 3.0,
+  "SharpSmoke": 1.5,
+  "SharpMip": 1.4,
+  "SmokeAbsorb": 0.35,
+  "SmokeAlbedo": 0.25,
+  "SmokeAmbient": 0.3,
+  "FlameAbsorb": 0.0,
+  "ScatterGain": 3.0,
+  "ScatterMip": 3.3,
+  "ShadowDensity": 1.0,
+  "ShadowSteps": 3,
+  "ShadowVox": 8,
+  "ScatterColour": [
+   1.0,
+   0.42,
+   0.12
+  ],
+  "Yellow": 0.3,
+  "CoreKnee": 0.3,
+  "YellowLo": 0.2,
+  "YellowHi": 0.45,
+  "SmokeClear": 2.0,
+  "StepVox": 1.25,
+  "Gradient": [
+   [
+    0.0,
+    71,
+    25,
+    0
+   ],
+   [
+    0.042,
+    247,
+    86,
+    0
+   ],
+   [
+    0.11,
+    232,
+    90,
+    25
+   ],
+   [
+    0.184,
+    203,
+    92,
+    35
+   ],
+   [
+    0.28,
+    219,
+    101,
+    34
+   ],
+   [
+    0.393,
+    237,
+    110,
+    31
+   ],
+   [
+    0.506,
+    254,
+    118,
+    28
+   ],
+   [
+    0.605,
+    222,
+    143,
+    60
+   ],
+   [
+    0.701,
+    254,
+    186,
+    92
+   ],
+   [
+    0.788,
+    232,
+    164,
+    88
+   ],
+   [
+    0.901,
+    198,
+    126,
+    81
+   ],
+   [
+    0.958,
+    138,
+    88,
+    56
+   ],
+   [
+    1.0,
+    49,
+    30,
+    19
+   ]
+  ],
+  "GradEnd": 0.85
+ },
+ "source": "our own EmberGen export campfire_logs_temp (prepared loop, 138 frames), voxel 1.667 cm",
+ "flameBase": 0.16,
+ "flameTop": 0.44,
+ "format": 2,
+ "frameStep": 2
+}

@@ -3,3 +3,4 @@ data/Shaders/VolumetricFire/*/*.dds
 build/
 __pycache__/
 *.npy
+packs/*/Shaders/VolumetricFire/*/*.dds
