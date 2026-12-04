@@ -137,7 +137,8 @@
     0,
     0
    ]
-  ]
+  ],
+  "Softness": 0.5
  },
  "source": "our own EmberGen export cf_df_one_temp: EmberGen's Default Fire (its sim, shading and gradient), domain raised so the tips fade inside it, prepared loop of 138 frames, voxel 0.667 cm, every frame 1 mip level(s) down (tools/mip_kind.py): the same fire, 32 x 26 x 68",
  "flameBase": 0.016,
