@@ -1,0 +1,194 @@
+{
+ "comment": "Hand corrections to the generated FireMeshes.json rows (tools/gen_fire_meshes.py --tune). meshes: per model path (optionally one source's variant): scale, offset [dx, dy, dz], volumes (replace), suppress. references: rows for single references, key 'plugin|local formid' - stacked fires drawn once.",
+ "meshes": {
+  "clutter\\woodfires\\campfire01burning.nif": {
+   "source": "vanilla",
+   "volumes": [
+    {
+     "offset": [
+      0,
+      0,
+      8
+     ],
+     "size": [
+      20.5,
+      20.5,
+      50
+     ]
+    }
+   ],
+   "why": "vanilla particle flames: rooted at the emitter in the log pile, 50 units of flame (the fuel-measured height in the 274298b AE run was 47)"
+  },
+  "clutter\\woodfires\\campfire01landburning.nif": {
+   "source": "vanilla",
+   "volumes": [
+    {
+     "offset": [
+      0,
+      0,
+      8
+     ],
+     "size": [
+      20.5,
+      20.5,
+      50
+     ]
+    }
+   ],
+   "why": "as campfire01burning"
+  },
+  "effects\\fxfirewithembers02.nif": {
+   "source": "vanilla",
+   "volumes": [
+    {
+     "offset": [
+      2.5,
+      14.0,
+      6.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 40
+    },
+    {
+     "offset": [
+      -11.5,
+      -2.5,
+      7.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 160,
+     "phase": 7.3,
+     "gain": 0.95
+    },
+    {
+     "offset": [
+      8.5,
+      -20.5,
+      6.0
+     ],
+     "size": [
+      7.4,
+      7.4,
+      18.0
+     ],
+     "yaw": 280,
+     "phase": 14.6,
+     "gain": 0.9
+    }
+   ],
+   "why": "vanilla: three small flames on a coal bed, one volume at each flame card (the Dragonsreach pits place it at scale 2)"
+  },
+  "effects\\fxfirewithembers02toggle.nif": {
+   "source": "vanilla",
+   "volumes": [
+    {
+     "offset": [
+      2.5,
+      14.0,
+      6.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 40
+    },
+    {
+     "offset": [
+      -11.5,
+      -2.5,
+      7.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 160,
+     "phase": 7.3,
+     "gain": 0.95
+    },
+    {
+     "offset": [
+      8.5,
+      -20.5,
+      6.0
+     ],
+     "size": [
+      7.4,
+      7.4,
+      18.0
+     ],
+     "yaw": 280,
+     "phase": 14.6,
+     "gain": 0.9
+    }
+   ],
+   "why": "vanilla: three small flames on a coal bed, one volume at each flame card (the Dragonsreach pits place it at scale 2)"
+  },
+  "effects\\fxfirewithembersheavytoggle.nif": {
+   "source": "vanilla",
+   "volumes": [
+    {
+     "offset": [
+      2.5,
+      14.0,
+      6.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 40
+    },
+    {
+     "offset": [
+      -11.5,
+      -2.5,
+      7.0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      22.0
+     ],
+     "yaw": 160,
+     "phase": 7.3,
+     "gain": 0.95
+    },
+    {
+     "offset": [
+      8.5,
+      -20.5,
+      6.0
+     ],
+     "size": [
+      7.4,
+      7.4,
+      18.0
+     ],
+     "yaw": 280,
+     "phase": 14.6,
+     "gain": 0.9
+    }
+   ],
+   "why": "vanilla: three small flames on a coal bed, one volume at each flame card (the Dragonsreach pits place it at scale 2)"
+  }
+ },
+ "references": {
+  "skyrim.esm|0dcc1f": {
+   "suppress": true,
+   "note": "Dragonsreach far pit: FXfireWithEmbersLight (fxfirewithembers02, scale 2) stacked on FXfireWithEmbersLogs01 0DCC21 - the logs fire draws the pit"
+  }
+ }
+}
