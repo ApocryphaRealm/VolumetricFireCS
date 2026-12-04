@@ -10,6 +10,11 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 
 ## 1.0.0 - 2026-12-01 - untested
 
+### Changed (2026-12-04, CS PR branch volumetric-fire-pr-dev fd9c2e39c)
+- Data format 2: BC1 frames (r temperature, g flames, b smoke), every other frame kept and blended in the shader; kinds load when a fire of that kind is in range and are released after; full pack 46 MB (was 185 MB), performance pack 23 MB.
+- Flames absorb the light behind them and their cool parts darken it (the Hrimland fire renderer's shading, per-kind values); Quality gains Ultra; far fires sample a coarser mip.
+- A trial campfire baked from EmberGen's Default Fire (packs/full-df) for an in-game comparison.
+
 ### Changed (2026-12-03, CS fork a82efe5da)
 - Fires are anchored to the wood or coal they burn on: fires on the same fuel are one volume, sized to the fuel's
   footprint and the original flame's height (Detection.ini [Fuel]: MergeGap, MergeTop, HeightCap). Debug boxes off.
