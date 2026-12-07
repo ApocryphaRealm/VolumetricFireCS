@@ -10,6 +10,9 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 
 ## 1.0.0 - 2026-12-01 - untested
 
+### Community Shaders PR (2026-12-06)
+- PR #3366 marked ready for review (2026-12-06 23:40), with the title "feat: volumetric fire". The PR branch volumetric-fire-pr-dev was fast-forwarded from 8a7bf5767 to 426535b36. That is the last tested build, 929971733 (round 9g, PASS on AE and SE), plus two changes: the temporary pickup-diagnosis log lines were removed, and a packs.md doc fix (a kind is released after 30 s). pre-commit.ci then added eb01e5601 (formatting only). The round 9h lock change (18025e393) was never tested, so it is NOT in the PR. The description was rewritten with the measured numbers. The screenshots are in docs/images (pr3366-*).
+
 ### Changed (2026-12-04, round 7, CS PR branch volumetric-fire-pr-dev)
 - Translated mode (the default): each fire's OWN flame drawn as the volume. tools/translate_look.py reads every fire mesh's flame card (texture, palette, the texture window one card shows, the V scroll's period, the vertex alpha / red ramps that index the palette, width / height, emissive multiple, base colour) and its haze / glow card under it; FireMeshes.json rows gain "look" (and "second"). Placement unchanged.
 - Translated/Translated.json in both packs: the translated kind (no frames; Emission, Absorb, CoolAbsorb, Taper, SecondLayer).
